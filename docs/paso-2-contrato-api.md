@@ -15,9 +15,9 @@ Todas las rutas de negocio cuelgan de `/api/cooperativas/:cooperativaId` para re
 | `GET` | `/api/cooperativas/:cooperativaId/productos` | Ver catálogo disponible de una cooperativa | `200` | `400`, `404`, `500` |
 | `POST` | `/api/cooperativas/:cooperativaId/productos` | Publicar producto con precio y stock | `201` | `400`, `404`, `500` |
 | `PATCH` | `/api/cooperativas/:cooperativaId/productos/:productoId` | Actualizar precio o reponer stock | `200` | `400`, `404`, `500` |
-| `POST` | `/api/cooperativas/:cooperativaId/pedidos` | Crear pedido validando stock en el acto | `201` | `400`, `404`, `409`, `422`, `500` |
-| `GET` | `/api/cooperativas/:cooperativaId/pedidos` | Ver pedidos que llegan a la cooperativa | `200` | `400`, `404`, `500` |
-| `PATCH` | `/api/cooperativas/:cooperativaId/pedidos/:pedidoId/estado` | Marcar un pedido como `preparado` | `200` | `400`, `404`, `409`, `500` |
+| `POST` | `/pedidos` | Crear pedido validando stock en el acto | `201` | `400`, `404`, `409`, `422`, `500` |
+| `GET` | `/pedidos?cooperativaId=:id` | Ver pedidos que llegan a la cooperativa | `200` | `400`, `404`, `500` |
+| `PATCH` | `/pedidos/:pedidoId/estado` | Marcar un pedido como `preparado` | `200` | `400`, `404`, `409`, `500` |
 
 > **Fuera de alcance respetado:** no se exponen endpoints de pagos (`/pagos`, `/checkout`) ni de envíos (`/envios`).
 
@@ -146,10 +146,11 @@ Todas las respuestas de error devuelven JSON con estructura uniforme en español
 ---
 
 ### 3.6. Crear un pedido (Validación inmediata de stock y cooperativa única)
-- **Método y ruta:** `POST /api/cooperativas/:cooperativaId/pedidos`
+- **Método y ruta:** `POST /pedidos`
 - **Body:**
   ```json
   {
+    "cooperativaId": 1,
     "compradorNombre": "Martín Quispe",
     "compradorContacto": "+54 9 388 504-1122",
     "items": [
