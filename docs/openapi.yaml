@@ -1,0 +1,600 @@
+openapi: 3.0.3
+info:
+  title: Feria Andina API REST
+  version: 1.0.0
+  description: >
+    API REST real de Feria Andina para cooperativas de productores y artesanos de la
+    Quebrada y la Puna. Incluye autenticación por roles (cooperativa y comprador),
+    gestión de catálogo y stock, pedidos por cooperativa única, secuencia estricta de
+    estados (recibido -> preparado -> entregado) y panel de ventas por producto y mes.
+servers:
+  - url: http://localhost:3001
+    description: Servidor local de desarrollo Express
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: HMAC-SHA256
+  schemas:
+    ErrorRespuesta:
+      type: object
+      required: [error, mensaje, detalles]
+      properties:
+        error:
+          type: string
+          example: STOCK_INSUFICIENTE
+        mensaje:
+          type: string
+          example: No hay stock suficiente en este momento.
+        detalles:
+          type: array
+          items: {}
+    UsuarioAutenticado:
+      type: object
+      required: [id, nombre, email, rol, cooperativaId, cooperativaNombre, telefono]
+      properties:
+        id:
+          type: integer
+          example: 1
+        nombre:
+          type: string
+          example: Rosa Vilte
+        email:
+          type: string
+          format: email
+          example: rosa@manosquebrada.org
+        rol:
+          type: string
+          enum: [cooperativa, comprador]
+        cooperativaId:
+          type: integer
+          nullable: true
+          example: 1
+        cooperativaNombre:
+          type: string
+          nullable: true
+          example: Manos de la Quebrada
+        telefono:
+          type: string
+          nullable: true
+          example: "+54 9 388 410-2030"
+    Cooperativa:
+      type: object
+      required: [id, nombre, localidad, descripcion, activa]
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        localidad:
+          type: string
+        descripcion:
+          type: string
+        activa:
+          type: boolean
+    Producto:
+      type: object
+      required:
+        - id
+        - cooperativaId
+        - cooperativaNombre
+        - localidad
+        - nombre
+        - descripcion
+        - categoria
+        - unidad
+        - imagenUrl
+        - precio
+        - stockDisponible
+      properties:
+        id:
+          type: integer
+        cooperativaId:
+          type: integer
+        cooperativaNombre:
+          type: string
+        localidad:
+          type: string
+        nombre:
+          type: string
+        descripcion:
+          type: string
+        categoria:
+          type: string
+          enum: [Textiles, Cerámica, Alimentos]
+        unidad:
+          type: string
+        imagenUrl:
+          type: string
+        precio:
+          type: number
+          minimum: 0
+        stockDisponible:
+          type: integer
+          minimum: 0
+    EntradaProducto:
+      type: object
+      required: [nombre, categoria, precio, stockDisponible]
+      properties:
+        nombre:
+          type: string
+          minLength: 2
+          maxLength: 150
+        descripcion:
+          type: string
+        categoria:
+          type: string
+          enum: [Textiles, Cerámica, Alimentos]
+        unidad:
+          type: string
+          default: pieza
+        imagenUrl:
+          type: string
+        precio:
+          type: number
+          minimum: 0
+        stockDisponible:
+          type: integer
+          minimum: 0
+    ItemPedido:
+      type: object
+      required: [id, productoId, productoNombre, cantidad, precioUnitario, subtotal]
+      properties:
+        id:
+          type: integer
+        productoId:
+          type: integer
+        productoNombre:
+          type: string
+        cantidad:
+          type: integer
+          minimum: 1
+        precioUnitario:
+          type: number
+        subtotal:
+          type: number
+    Pedido:
+      type: object
+      required:
+        - id
+        - cooperativaId
+        - cooperativaNombre
+        - compradorId
+        - compradorNombre
+        - compradorContacto
+        - estado
+        - total
+        - creadoEn
+        - actualizadoEn
+        - items
+      properties:
+        id:
+          type: integer
+        cooperativaId:
+          type: integer
+        cooperativaNombre:
+          type: string
+        compradorId:
+          type: integer
+        compradorNombre:
+          type: string
+        compradorContacto:
+          type: string
+        estado:
+          type: string
+          enum: [recibido, preparado, entregado]
+        total:
+          type: number
+        creadoEn:
+          type: string
+          format: date-time
+        actualizadoEn:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemPedido'
+    ResumenVentas:
+      type: object
+      required:
+        - cooperativaId
+        - cooperativaNombre
+        - totalRecaudado
+        - totalPedidos
+        - totalUnidadesVendidas
+        - ventasPorProducto
+        - ventasPorMes
+      properties:
+        cooperativaId:
+          type: integer
+        cooperativaNombre:
+          type: string
+        totalRecaudado:
+          type: number
+        totalPedidos:
+          type: integer
+        totalUnidadesVendidas:
+          type: integer
+        ventasPorProducto:
+          type: array
+          items:
+            type: object
+            required: [productoId, productoNombre, unidadesVendidas, ingresosTotales]
+            properties:
+              productoId:
+                type: integer
+              productoNombre:
+                type: string
+              unidadesVendidas:
+                type: integer
+              ingresosTotales:
+                type: number
+        ventasPorMes:
+          type: array
+          items:
+            type: object
+            required: [periodo, anio, mes, cantidadPedidos, ingresosTotales]
+            properties:
+              periodo:
+                type: string
+                example: "2026-11"
+              anio:
+                type: integer
+              mes:
+                type: integer
+              cantidadPedidos:
+                type: integer
+              ingresosTotales:
+                type: number
+
+paths:
+  /api/salud:
+    get:
+      tags: [Sistema]
+      summary: Estado operativo de la API y motor de base de datos
+      responses:
+        '200':
+          description: Servidor operativo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  estado:
+                    type: string
+                    example: ok
+                  motor:
+                    type: string
+                    enum: [postgresql, pg-mem]
+
+  /api/auth/login:
+    post:
+      tags: [Autenticación]
+      summary: Iniciar sesión como cooperativa o comprador (RF1)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Autenticación exitosa con token Bearer firmado
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [token, usuario]
+                properties:
+                  token:
+                    type: string
+                  usuario:
+                    $ref: '#/components/schemas/UsuarioAutenticado'
+        '400':
+          description: Credenciales incompletas o formato inválido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRespuesta'
+        '401':
+          description: Correo o contraseña incorrectos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRespuesta'
+
+  /api/auth/perfil:
+    get:
+      tags: [Autenticación]
+      summary: Consultar el perfil del usuario autenticado
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Perfil del usuario autenticado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  usuario:
+                    $ref: '#/components/schemas/UsuarioAutenticado'
+        '401':
+          description: Token faltante, expirado o inválido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRespuesta'
+
+  /api/cooperativas:
+    get:
+      tags: [Cooperativas]
+      summary: Listar cooperativas activas en Feria Andina
+      responses:
+        '200':
+          description: Listado de cooperativas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cooperativa'
+
+  /api/productos:
+    get:
+      tags: [Productos]
+      summary: Consultar productos activos del catálogo (RF2)
+      parameters:
+        - in: query
+          name: cooperativaId
+          required: false
+          schema:
+            type: integer
+          description: Filtrar por ID de cooperativa
+        - in: query
+          name: categoria
+          required: false
+          schema:
+            type: string
+            enum: [Todas, Textiles, Cerámica, Alimentos]
+          description: Filtrar por categoría artesanal o agroecológica
+      responses:
+        '200':
+          description: Catálogo de productos activos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+        '400':
+          description: Parámetro cooperativaId inválido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRespuesta'
+    post:
+      tags: [Productos]
+      summary: Publicar un nuevo producto en la cooperativa autenticada (RF2)
+      description: Exclusivo para rol `cooperativa`. Asigna automáticamente `cooperativaId` desde el token.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EntradaProducto'
+      responses:
+        '201':
+          description: Producto creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '400':
+          description: Precio o stock negativo o nombre inválido
+        '401':
+          description: No autenticado
+        '403':
+          description: Usuario sin rol cooperativa
+
+  /api/productos/{id}:
+    put:
+      tags: [Productos]
+      summary: Modificar un producto propio y su stock disponible (RF2)
+      description: Exclusivo para rol `cooperativa` propietaria del producto.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EntradaProducto'
+      responses:
+        '200':
+          description: Producto actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+        '400':
+          description: Datos inválidos
+        '401':
+          description: No autenticado
+        '403':
+          description: Rol incorrecto o intento de editar un producto de otra cooperativa
+        '404':
+          description: Producto no encontrado
+    delete:
+      tags: [Productos]
+      summary: Eliminar lógicamente un producto propio del catálogo activo (RF2)
+      description: Exclusivo para rol `cooperativa` propietaria del producto. Conserva integridad histórica de ventas.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Producto eliminado correctamente
+        '401':
+          description: No autenticado
+        '403':
+          description: Intento de eliminar producto de otra cooperativa
+        '404':
+          description: Producto no encontrado
+
+  /api/pedidos:
+    get:
+      tags: [Pedidos]
+      summary: Listar pedidos según el rol autenticado (RF3 y RF4)
+      description: >
+        Si el usuario tiene rol `cooperativa`, devuelve únicamente los pedidos dirigidos a su cooperativa.
+        Si tiene rol `comprador`, devuelve únicamente sus propios pedidos realizados.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de pedidos filtrada por permisos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pedido'
+        '401':
+          description: No autenticado
+    post:
+      tags: [Pedidos]
+      summary: Confirmar un nuevo pedido con validación transaccional de stock (RF3)
+      description: Exclusivo para rol `comprador`. Crea el pedido en estado inicial `recibido`.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cooperativaId, items]
+              properties:
+                cooperativaId:
+                  type: integer
+                compradorContacto:
+                  type: string
+                items:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required: [productoId, cantidad]
+                    properties:
+                      productoId:
+                        type: integer
+                      cantidad:
+                        type: integer
+                        minimum: 1
+      responses:
+        '201':
+          description: Pedido confirmado y stock descontado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pedido'
+        '400':
+          description: Cuerpo inválido, cantidades <= 0 o productos repetidos
+        '401':
+          description: No autenticado
+        '403':
+          description: Usuario sin rol comprador
+        '404':
+          description: Cooperativa o producto inexistente
+        '409':
+          description: Stock insuficiente para uno o más productos (transacción revertida)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRespuesta'
+        '422':
+          description: Un producto pertenece a otra cooperativa distinta a cooperativaId
+
+  /api/pedidos/{id}/estado:
+    patch:
+      tags: [Estados]
+      summary: Avanzar el estado de un pedido siguiendo recibido -> preparado -> entregado (RF4)
+      description: Exclusivo para la cooperativa propietaria del pedido. Bloquea saltos o retrocesos.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [estado]
+              properties:
+                estado:
+                  type: string
+                  enum: [recibido, preparado, entregado]
+      responses:
+        '200':
+          description: Estado del pedido actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pedido'
+        '400':
+          description: Estado desconocido o ID inválido
+        '401':
+          description: No autenticado
+        '403':
+          description: Rol inválido o intento de modificar pedido de otra cooperativa
+        '404':
+          description: Pedido no encontrado
+        '409':
+          description: Salto o retroceso inválido en la secuencia recibido -> preparado -> entregado
+
+  /api/ventas/resumen:
+    get:
+      tags: [Ventas]
+      summary: Consultar ventas por producto y por mes de la cooperativa autenticada (RF5)
+      description: Exclusivo para rol `cooperativa`. Calcula agregaciones SQL reales aislando datos de otras cooperativas.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Resumen de ventas por producto y por mes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumenVentas'
+        '401':
+          description: No autenticado
+        '403':
+          description: Acceso denegado a usuarios sin rol cooperativa

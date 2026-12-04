@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Entrega Final · Feria Andina – Alkemy</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #1c1917;
+      line-height: 1.5;
+      font-size: 10.5pt;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .portada {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid #d6d3d1;
+      border-radius: 12px;
+      padding: 28mm 22mm;
+      background: #faf8f5;
+      page-break-after: always;
+    }
+    .kicker {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+    .portada h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 32pt;
+      line-height: 1.15;
+      margin: 0 0 14px 0;
+      color: #1c1917;
+    }
+    .portada .subtitulo {
+      font-size: 13pt;
+      color: #44403c;
+      max-width: 480px;
+      margin-bottom: 24px;
+    }
+    .meta-portada {
+      border-top: 1px solid #d6d3d1;
+      padding-top: 16px;
+      font-size: 10pt;
+      color: #44403c;
+    }
+    .meta-portada p {
+      margin: 5px 0;
+    }
+    h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15pt;
+      color: #1c1917;
+      border-bottom: 1.5px solid #e7e5e4;
+      padding-bottom: 5px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11.5pt;
+      color: #78350f;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 6px 0 10px 0;
+    }
+    ul, ol {
+      margin: 6px 0 12px 20px;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 9.2pt;
+      page-break-inside: auto;
+    }
+    tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+    th, td {
+      border: 1px solid #d6d3d1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f5f5f4;
+      font-weight: 600;
+      color: #292524;
+    }
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 9pt;
+      background: #f5f5f4;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .caja {
+      background: #faf8f5;
+      border: 1px solid #e7e5e4;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+    .pendiente {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 8.5pt;
+    }
+    .ok {
+      color: #065f46;
+      font-weight: 700;
+    }
+    .salto-pagina {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="portada">
+    <div>
+      <div class="kicker">Entrega Final · Programa Alkemy · Ingeniería de Software con IA</div>
+      <h1>Feria Andina</h1>
+      <p class="subtitulo">
+        Plataforma web full-stack de catálogo cooperativo, control transaccional de stock,
+        gestión secuencial de pedidos y panel de ventas para productores y artesanos de la
+        Quebrada y la Puna.
+      </p>
+      <div class="caja">
+        <p><strong>Estado técnico verificado localmente:</strong></p>
+        <ul>
+          <li>Chequeo estricto de TypeScript (<code>npm run lint</code>): <span class="ok">APROBADO (0 errores, sin uso de any)</span></li>
+          <li>Suite de pruebas automatizadas (<code>npm test</code>): <span class="ok">APROBADA (19/19 tests verdes)</span></li>
+          <li>Compilación de producción (<code>npm run build</code>): <span class="ok">APROBADA</span></li>
+          <li>Recorrido funcional punta a punta (RF1 a RF5): <span class="ok">VERIFICADO</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="meta-portada">
+      <p><strong>Autor y responsable integral:</strong> Luis Emanuel León (<code>LuisLeon06</code>)</p>
+      <p><strong>Modalidad de trabajo:</strong> Individual (Product Owner, Desarrollo Full-Stack, QA y Documentación)</p>
+      <p><strong>Asistente de IA utilizado:</strong> Antigravity</p>
+      <p><strong>Fecha de entrega:</strong> 4 de diciembre de 2026</p>
+    </div>
+  </section>
+
+  <h2>1. Objetivo del MVP</h2>
+  <p>
+    Las cooperativas de productores agroecológicos y artesanos de la Quebrada de Humahuaca y la Puna
+    comercializan habitualmente en ferias presenciales y mediante mensajes sueltos de WhatsApp. Esto
+    provoca falta de control de stock en tiempo real, pérdida de pedidos, sobreventa de piezas únicas
+    y ausencia de datos claros sobre qué productos se venden más en cada período.
+  </p>
+  <p>
+    El objetivo del MVP de <strong>Feria Andina</strong> es brindar una aplicación web simple, segura y
+    auditada donde cada cooperativa publique su catálogo con disponibilidad exacta, reciba pedidos
+    exclusivos sin mezclarse con otras organizaciones, gestione el armado y entrega siguiendo una
+    secuencia controlada y consulte sus métricas reales de ventas, dejando explícitamente fuera de
+    alcance pagos electrónicos y envíos postales según el relevamiento de negocio (Brief de Rosa).
+  </p>
+
+  <h2>2. Descripción de los Dos Roles del Sistema</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Rol</th>
+        <th>Propósito en la plataforma</th>
+        <th>Permisos habilitados y restricciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cooperativa</strong></td>
+        <td>Coordinadoras y referentes de cada cooperativa artesanal o agrícola (ej. <em>Manos de la Quebrada</em> y <em>Puna Viva</em>).</td>
+        <td>
+          Puede crear, modificar y eliminar únicamente productos propios; consultar exclusivamente los pedidos
+          dirigidos a su cooperativa; avanzar estados en orden (<code>recibido → preparado → entregado</code>)
+          y visualizar su propio Panel de Ventas. No puede alterar datos de otras cooperativas (bloqueado con <code>403</code>).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Comprador</strong></td>
+        <td>Clientes que adquieren productos regionales para retirar o coordinar con la cooperativa.</td>
+        <td>
+          Puede recorrer el catálogo, filtrar por cooperativa y categoría, armar un carrito de una única
+          cooperativa, confirmar pedidos validando stock disponible en el acto y seguir el estado de sus propios
+          pedidos. No tiene acceso a edición de catálogo, cambio de estados ni métricas de ventas (<code>403</code>).
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Los Cinco Requerimientos Funcionales (RF1 – RF5)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Requerimiento</th>
+        <th>Estado e implementación verificada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>RF1</strong></td>
+        <td>Autenticación y roles (<code>cooperativa</code> / <code>comprador</code>)</td>
+        <td><span class="ok">Implementado.</span> Login simple en <code>POST /api/auth/login</code>, contraseñas hasheadas con <code>scrypt</code>, tokens Bearer HMAC-SHA256 y middlewares <code>exigirAutenticacion</code> y <code>exigirRol</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>RF2</strong></td>
+        <td>Productos (crear, consultar, modificar, eliminar y controlar stock)</td>
+        <td><span class="ok">Implementado.</span> Endpoints <code>GET/POST/PUT/DELETE /api/productos</code> con validación de precios/stock no negativos y baja lógica que preserva el historial de ventas.</td>
+      </tr>
+      <tr>
+        <td><strong>RF3</strong></td>
+        <td>Pedidos con validación estricta de stock disponible</td>
+        <td><span class="ok">Implementado.</span> Carrito restringido a una sola cooperativa y confirmación transaccional en <code>POST /api/pedidos</code> que descuenta stock o revierte con <code>409 STOCK_INSUFICIENTE</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>RF4</strong></td>
+        <td>Secuencia de estados <code>recibido → preparado → entregado</code></td>
+        <td><span class="ok">Implementado.</span> <code>PATCH /api/pedidos/:id/estado</code> valida la máquina de estados impidiendo saltos o retrocesos (<code>409</code>) y exige pertenencia a la cooperativa dueña (<code>403</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>RF5</strong></td>
+        <td>Panel de ventas por producto y por mes con datos reales</td>
+        <td><span class="ok">Implementado.</span> <code>GET /api/ventas/resumen</code> ejecuta agregaciones SQL reales (<code>SUM</code>, <code>COUNT</code>, <code>EXTRACT</code>) filtradas por <code>cooperativa_id</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Arquitectura y Tecnologías Utilizadas</h2>
+  <ul>
+    <li><strong>Frontend (<code>src/</code>):</strong> React 19, TypeScript estricto (<code>strict: true</code>), Tailwind CSS v4, Vite 8 y Lucide Icons. Arquitectura modular con cliente HTTP tipado (<code>src/services/api.ts</code>), estado de carrito predecible (<code>src/store/carritoStore.tsx</code>) y vistas adaptativas para celular, tablet y escritorio.</li>
+    <li><strong>Backend (<code>server/</code>):</strong> Node.js con Express 4 separado en capas: middlewares de seguridad y autenticación (<code>server/middlewares/</code>), validadores puros (<code>server/validaciones/</code>), capa de servicio transaccional (<code>server/servicios/tiendaServicio.ts</code>) y acceso a datos (<code>server/db/conexion.ts</code>).</li>
+    <li><strong>Base de Datos:</strong> PostgreSQL mediante driver <code>pg</code> con soporte dual automático hacia motor SQL en memoria <code>pg-mem</code> para pruebas herméticas e inicio local inmediato sin fricción.</li>
+    <li><strong>Calidad y CI:</strong> Vitest 3, Supertest, React Testing Library y GitHub Actions con contenedor de servicio <code>postgres:16-alpine</code>.</li>
+  </ul>
+
+  <h2>5. Funcionalidades Implementadas en Detalle</h2>
+  <ul>
+    <li>Exploración pública de catálogo filtrable por organización cooperativa y categoría artesanal/agroecológica.</li>
+    <li>Carrito lateral e interactivo con bloqueo inmediato ante falta de stock o intento de mezclar cooperativas.</li>
+    <li>Ventana de inicio de sesión con carga rápida de cuentas semilla de prueba para evaluación ágil de roles.</li>
+    <li>Panel exclusivo de Cooperativa con tres módulos integrados: ABM de Productos, Bandeja de Pedidos con botón de avance secuencial y Panel de Ventas con barras comparativas por producto y tabla mensual.</li>
+    <li>Vista de seguimiento de pedidos realizados para el rol Comprador.</li>
+  </ul>
+
+  <h2 class="salto-pagina">6. Seguridad y Calidad</h2>
+  <ul>
+    <li><strong>Separación multi-cooperativa:</strong> el servidor jamás toma <code>cooperativaId</code> del cuerpo del request en acciones de cooperativa; utiliza exclusivamente el identificador firmado dentro del token de sesión y verifica propiedad antes de editar/borrar productos o cambiar estados (<code>403 ACCESO_DENEGADO_COOPERATIVA</code>).</li>
+    <li><strong>Contraseñas protegidas:</strong> almacenamiento exclusivo mediante <code>crypto.scryptSync</code> con sal aleatoria de 16 bytes y comparación en tiempo constante con <code>crypto.timingSafeEqual</code>. Ninguna contraseña se guarda en texto plano.</li>
+    <li><strong>Prevención de inyección SQL:</strong> 100% de las consultas SQL emplean parámetros posicionales (<code>$1, $2, ...</code>).</li>
+    <li><strong>Protección de secretos y variables de entorno:</strong> <code>.gitignore</code> bloquea todo archivo <code>.env*</code> (excepto <code>.env.example</code>). No existen credenciales reales en el código ni en el historial de Git.</li>
+    <li><strong>Tipado estricto:</strong> compilación verificada con <code>"strict": true</code> y <code>"noImplicitAny": true</code> sin ocurrencias de <code>any</code>.</li>
+  </ul>
+
+  <h2>7. Estrategia de Testing y Resultados Reales Ejecutados</h2>
+  <p>
+    Se diseñó una pirámide de pruebas automatizadas en <code>tests/</code> combinando <strong>Vitest</strong>,
+    <strong>Supertest</strong> y <strong>React Testing Library</strong>:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Archivo de prueba</th>
+        <th>Tipo</th>
+        <th>Casos cubiertos</th>
+        <th>Resultado real</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>tests/unit/reglasNegocio.test.ts</code></td>
+        <td>Unitarios y Dominio</td>
+        <td>8 tests: hash <code>scrypt</code>, firma/expiración/adulteración de tokens HMAC, máquina de estados, validadores negativos y reglas del reducer de carrito.</td>
+        <td><span class="ok">8 / 8 PASARON</span></td>
+      </tr>
+      <tr>
+        <td><code>tests/integration/api.test.ts</code></td>
+        <td>Integración API + SQL</td>
+        <td>8 tests: login y roles, bloqueo <code>403</code> por rol y entre cooperativas, ABM de productos, descuento de stock, rollback ante <code>409 STOCK_INSUFICIENTE</code>, rechazo <code>422</code> por mezcla de cooperativas, transiciones válidas/inválidas de estados y panel de ventas aislado.</td>
+        <td><span class="ok">8 / 8 PASARON</span></td>
+      </tr>
+      <tr>
+        <td><code>tests/ui/catalogoCarrito.test.tsx</code></td>
+        <td>Componentes UI</td>
+        <td>2 tests: renderizado accesible de <code>TarjetaProducto</code>, disparo de evento <code>Agregar</code> y bloqueo visual <code>Sin stock</code>.</td>
+        <td><span class="ok">2 / 2 PASARON</span></td>
+      </tr>
+      <tr>
+        <td><code>tests/integration/recorridoCompleto.test.ts</code></td>
+        <td>End-to-End API</td>
+        <td>1 test integral de 8 pasos: login cooperativa → publicar producto → login comprador → consultar catálogo → confirmar pedido → verificar recepción → avanzar a <code>preparado</code> y <code>entregado</code> → verificar impacto real en Panel de Ventas.</td>
+        <td><span class="ok">1 / 1 PASÓ</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Total ejecutado realmente:</strong> 4 suites, <strong>19 tests ejecutados, 19 aprobados, 0 fallidos, 0 omitidos</strong>.</p>
+
+  <h2>8. Configuración y Estado Real del Pipeline de CI</h2>
+  <p>
+    Se configuró el archivo <code>.github/workflows/ci.yml</code> para ejecutarse automáticamente en cada
+    <code>push</code> y <code>pull_request</code> hacia la rama <code>main</code>. El workflow levanta un
+    contenedor real <code>postgres:16-alpine</code> con healthcheck y ejecuta en orden:
+    <code>npm ci</code>, <code>npm run lint</code>, <code>npm test</code> y <code>npm run build</code>.
+  </p>
+  <div class="caja">
+    <p>
+      <strong>Estado real de ejecución en GitHub Actions:</strong>
+      <span class="pendiente">PENDIENTE DE EJECUCIÓN REMOTA EN GITHUB</span>
+    </p>
+    <p>
+      El archivo del workflow está creado y todos los comandos que ejecuta (<code>npm run lint</code>,
+      <code>npm test</code> y <code>npm run build</code>) fueron verificados localmente con código de salida <code>0</code>.
+      Falta únicamente que el autor cree el repositorio remoto definitivo en su cuenta de GitHub y ejecute
+      <code>git push -u origin main</code> para disparar la primera corrida en la nube y activar Branch Protection.
+    </p>
+  </div>
+
+  <h2>9. Plan de Trabajo y Roles</h2>
+  <p>
+    El proyecto fue llevado adelante de forma <strong>individual</strong> por <strong>Luis Emanuel León</strong>,
+    cubriendo análisis funcional, desarrollo frontend/backend, aseguramiento de calidad y documentación en tres iteraciones:
+    Iteración 1 (25/11: prototipo visual y carrito), Iteración 2 (27/11: modelo SQL y contrato REST) e Iteración 3
+    (04/12: backend PostgreSQL, RF1–RF5, seguridad, suite de tests, CI y documentación ejecutiva). El detalle completo
+    de historias de usuario, estimaciones y riesgos se encuentra en <code>docs/plan.md</code>.
+  </p>
+
+  <h2 class="salto-pagina">10. Bitácora de Uso de IA y Problemas Reales Resueltos</h2>
+  <p>
+    El archivo <code>docs/bitacora.md</code> reconstruye con evidencia verificable las decisiones tomadas junto a
+    <strong>Antigravity</strong>. Entre los hallazgos técnicos reales detectados y corregidos durante las verificaciones destacan:
+  </p>
+  <ol>
+    <li><strong>Conflicto de dependencias iniciales (<code>ERESOLVE</code>):</strong> el template base incluía <code>esbuild@^0.25.0</code> junto a <code>vite@^8.3.0</code>, impidiendo <code>npm ci</code> limpio. Se actualizó <code>esbuild</code> a <code>^0.27.2</code>.</li>
+    <li><strong>Regla de cooperativa única en el carrito:</strong> el prototipo inicial del 25/11 permitía mezclar cooperativas; se corrigió en <code>carritoStore.tsx</code> y se blindó en servidor con código <code>422</code>.</li>
+    <li><strong>Alineación de rutas del contrato REST:</strong> en el Paso 2 del 27/11 la IA anidó rutas (<code>/cooperativas/:id/pedidos</code>); la revisión humana detectó el desajuste y unificó rutas planas (<code>POST /api/pedidos</code>).</li>
+    <li><strong>Propiedad <code>.mensaje</code> en clases de error:</strong> detectado por <code>tsc --noEmit</code> al heredar de <code>Error</code> (que define <code>.message</code> en inglés).</li>
+    <li><strong>Inferencia de parámetros SQL en resta de stock:</strong> detectado por Supertest en la primera corrida de integración (<code>stock_disponible - $1</code> en <code>pg-mem</code>); resuelto mediante actualización atómica con control optimista (<code>SET stock_disponible = $1 WHERE id = $2 AND stock_disponible = $3</code>).</li>
+  </ol>
+
+  <h2>11. Medición del Impacto de IA</h2>
+  <p>
+    En <code>docs/impacto.md</code> se evalúan 6 tareas reales del proyecto. Los tiempos reales con IA quedaron
+    documentados por marcas de sesión (entre 10 y 20 minutos por bloque funcional con aproximadamente un 30–35%
+    dedicado a revisión y pruebas). Para respetar la regla de no inventar métricas históricas no registradas, la
+    columna <em>Estimado sin IA</em> permanece señalada como <span class="pendiente">PENDIENTE DE CONFIRMACIÓN</span>
+    para que el autor complete su estimación personal antes de la entrega.
+  </p>
+
+  <h2>12. Biblioteca de Skills y Cheatsheet</h2>
+  <ul>
+    <li><strong>Biblioteca en <code>.agents/skills/</code> (creada en esta etapa de cierre):</strong> incluye 6 skills estructuradas con nombre, descripción, cuándo usarla, instrucciones y ejemplo práctico: <code>frontend-components</code>, <code>backend-endpoints</code>, <code>database-queries</code>, <code>testing</code>, <code>api-documentation</code> y <code>code-review</code>.</li>
+    <li><strong>Cheatsheet en <code>docs/cheatsheet.md</code>:</strong> resume en una página los 5 prompts más efectivos, los scripts reales de <code>package.json</code>, las reglas de <code>AGENTS.md</code>, los fallos típicos de la IA y en qué puntos críticos (autorización multi-tenant, secretos y resultados de CI) nunca debe confiarse sin verificación empírica.</li>
+  </ul>
+
+  <h2>13. Limitaciones Pendientes y Próximos Pasos</h2>
+  <ul>
+    <li><strong>Fuera del alcance del MVP por definición de negocio:</strong> cobros online y logística de envíos postales.</li>
+    <li><strong>Pendientes operativos manuales del autor:</strong> crear el repositorio remoto final en GitHub, ejecutar <code>git push</code> para verificar en verde el workflow de GitHub Actions, configurar la regla de protección de la rama <code>main</code> y completar su estimación personal sin IA en <code>docs/impacto.md</code>.</li>
+  </ul>
+
+  <h2>14. Conclusiones y Aprendizajes</h2>
+  <p>
+    Desarrollar <strong>Feria Andina</strong> asistido por IA permitió a un único desarrollador cubrir de extremo a extremo
+    diseño UI responsive, API REST transaccional, seguridad criptográfica, suite de pruebas automatizadas y documentación
+    OpenAPI en tiempos muy reducidos. El aprendizaje central del proceso fue comprobar que la IA multiplica la productividad
+    únicamente cuando está gobernada por reglas explícitas de dominio (<code>AGENTS.md</code>), revisión crítica en cada
+    etapa y validaciones automáticas estrictas que detectan de inmediato cualquier desviación.
+  </p>
+
+</body>
+</html>
