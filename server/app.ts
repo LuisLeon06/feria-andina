@@ -34,6 +34,12 @@ export function crearApp(
     res.status(200).json({ estado: 'ok', motor: motorBaseDatos });
   });
 
+  if (process.env.NODE_ENV !== 'production') {
+    app.get('/', (_req: Request, res: Response) => {
+      res.redirect(302, 'http://localhost:3000/');
+    });
+  }
+
   // RF1: Autenticación y roles
   app.post('/api/auth/login', async (req: Request, res: Response, next: NextFunction) => {
     try {

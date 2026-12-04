@@ -2,8 +2,8 @@ import { spawn } from 'node:child_process';
 
 const procesos = [];
 
-function iniciarProceso(nombre, comando, argumentos) {
-  const proc = spawn(comando, argumentos, {
+function iniciarComando(nombre, lineaComando) {
+  const proc = spawn(lineaComando, {
     stdio: 'inherit',
     shell: true,
     env: { ...process.env },
@@ -19,8 +19,9 @@ function iniciarProceso(nombre, comando, argumentos) {
   return proc;
 }
 
-iniciarProceso('api', 'npx', ['tsx', 'watch', 'server/index.ts']);
-iniciarProceso('web', 'npx', ['vite', '--port=3000', '--host=0.0.0.0']);
+console.log('Iniciando Feria Andina -> Frontend: http://localhost:3000/ | API: http://localhost:3001/api/salud');
+iniciarComando('api', 'npx tsx watch server/index.ts');
+iniciarComando('web', 'npx vite --port=3000 --host=0.0.0.0');
 
 function cerrarTodo() {
   for (const proc of procesos) {
