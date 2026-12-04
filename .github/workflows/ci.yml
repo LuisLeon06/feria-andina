@@ -1,0 +1,56 @@
+name: CI Feria Andina
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  calidad-y-build:
+    name: Instalación, Lint, Tests y Build
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_ci_password
+          POSTGRES_DB: feria_andina_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://postgres:postgres_ci_password@localhost:5432/feria_andina_ci
+      AUTH_SECRET: ci_ephemeral_secret_feria_andina_2026_alkemy
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependencias limpias
+        run: npm ci
+
+      - name: Ejecutar verificación estricta de tipos (Lint)
+        run: npm run lint
+
+      - name: Ejecutar suite de pruebas automatizadas
+        run: npm test
+
+      - name: Ejecutar build de producción
+        run: npm run build
