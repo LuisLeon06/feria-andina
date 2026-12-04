@@ -160,6 +160,7 @@
           <li>Chequeo estricto de TypeScript (<code>npm run lint</code>): <span class="ok">APROBADO (0 errores, sin uso de any)</span></li>
           <li>Suite de pruebas automatizadas (<code>npm test</code>): <span class="ok">APROBADA (19/19 tests verdes)</span></li>
           <li>Compilación de producción (<code>npm run build</code>): <span class="ok">APROBADA</span></li>
+          <li>Pipeline CI en GitHub Actions (Run <code>#47440954280</code>): <span class="ok">EJECUTADO Y EN VERDE</span></li>
           <li>Recorrido funcional punta a punta (RF1 a RF5): <span class="ok">VERIFICADO</span></li>
         </ul>
       </div>
@@ -336,13 +337,10 @@
   <div class="caja">
     <p>
       <strong>Estado real de ejecución en GitHub Actions:</strong>
-      <span class="pendiente">PENDIENTE DE EJECUCIÓN REMOTA EN GITHUB</span>
+      <span class="ok">VERDE (EJECUCIÓN REAL VERIFICADA EN GITHUB)</span>
     </p>
     <p>
-      El archivo del workflow está creado y todos los comandos que ejecuta (<code>npm run lint</code>,
-      <code>npm test</code> y <code>npm run build</code>) fueron verificados localmente con código de salida <code>0</code>.
-      Falta únicamente que el autor cree el repositorio remoto definitivo en su cuenta de GitHub y ejecute
-      <code>git push -u origin main</code> para disparar la primera corrida en la nube y activar Branch Protection.
+      En la primera corrida remota (Run <code>#47440613813</code>) se detectó un fallo real en el paso de instalación sobre Ubuntu debido a los binarios opcionales específicos de plataforma generados desde Windows en <code>package-lock.json</code>. Tras ajustar el workflow a <strong>Node.js 24</strong> con resolución nativa de binarios Linux (commit <code>7cfe6fb</code>), la corrida <strong>Run <code>#47440954280</code></strong> completó exitosamente en GitHub todos los pasos: contenedor <code>postgres:16-alpine</code>, instalación, <code>npm run lint</code>, <code>npm test</code> y <code>npm run build</code>.
     </p>
   </div>
 
@@ -386,7 +384,7 @@
   <h2>13. Limitaciones Pendientes y Próximos Pasos</h2>
   <ul>
     <li><strong>Fuera del alcance del MVP por definición de negocio:</strong> cobros online y logística de envíos postales.</li>
-    <li><strong>Pendientes operativos manuales del autor:</strong> crear el repositorio remoto final en GitHub, ejecutar <code>git push</code> para verificar en verde el workflow de GitHub Actions, configurar la regla de protección de la rama <code>main</code> y completar su estimación personal sin IA en <code>docs/impacto.md</code>.</li>
+    <li><strong>Pendientes operativos manuales del autor:</strong> activar la regla de protección de la rama <code>main</code> desde la interfaz web de GitHub (requiriendo el check <em>Instalación, Lint, Tests y Build</em>) y completar su estimación personal sin IA en <code>docs/impacto.md</code>.</li>
   </ul>
 
   <h2>14. Conclusiones y Aprendizajes</h2>
