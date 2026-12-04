@@ -1,0 +1,92 @@
+import { NextFunction, Request, Response } from 'express';
+import { verificarToken } from '../seguridad/cripto.ts';
+import { ErrorHttpDominio, RolUsuario, UsuarioAutenticado } from '../types.ts';
+
+export interface RequestConUsuario extends Request {
+  usuario?: UsuarioAutenticado;
+}
+
+export function exigirAutenticacion(
+  req: RequestConUsuario,
+  _res: Response,
+  next: NextFunction
+): void {
+  const encabezado = req.headers.authorization;
+  if (!encabezado || !encabezado.startsWith('Bearer ')) {
+    next(
+      new ErrorHttpDominio(
+        401,
+        'NO_AUTENTICADO',
+        'Debés iniciar sesión para realizar esta operación.'
+      )
+    );
+    return;
+  }
+
+  const token = encabezado.slice('Bearer '.length).trim();
+  const usuario = verificarToken(token);
+
+  if (!usuario) {
+    next(
+      new ErrorHttpDominio(
+        401,
+        'TOKEN_INVALIDO',
+        'La sesión expiró o el token de acceso es inválido.'
+      )
+    );
+    return;
+  }
+
+  req.usuario = usuario;
+  next();
+}
+
+export function exigirRol(...rolesPermitidos: RolUsuario[]) {
+  return (req: RequestConUsuario, _res: Response, next: NextFunction): void => {
+    if (!req.usuario) {
+      next(
+        new ErrorHttpDominio(
+          401,
+          'NO_AUTENTICADO',
+          'Debés iniciar sesión para acceder a este recurso.'
+        )
+      );
+      return;
+    }
+
+    if (!rolesPermitidos.includes(req.usuario.rol)) {
+      next(
+        new ErrorHttpDominio(
+          403,
+          'ACCESO_DENEGADO_ROL',
+          `Esta acción requiere rol ${rolesPermitidos.join(' o ')}.`
+        )
+      );
+      return;
+    }
+
+    next();
+  };
+}
+
+export function manejadorErrores(
+  err: unknown,
+  _req: Request,
+  res: Response,
+  _next: NextFunction
+): void {
+  if (err instanceof ErrorHttpDominio) {
+    res.status(err.codigoHttp).json({
+      error: err.codigoError,
+      mensaje: err.mensaje,
+      detalles: err.detalles ?? [],
+    });
+    return;
+  }
+
+  res.status(500).json({
+    error: 'ERROR_INTERNO',
+    mensaje: 'Ocurrió un error interno al procesar la solicitud.',
+    detalles: [],
+  });
+}
