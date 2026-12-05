@@ -76,12 +76,12 @@ export function ModalLogin({ abierto, alCerrar, alAutenticar }: PropiedadesModal
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto bg-stone-950/50 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="titulo-modal-login"
     >
-      <div className="w-full max-w-md rounded-2xl bg-white border border-stone-200 shadow-xl overflow-hidden">
+      <div className="my-auto w-full max-w-md rounded-2xl bg-white border border-stone-200 shadow-xl overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-stone-200 bg-[#FAF8F5]">
           <div>
             <h2 id="titulo-modal-login" className="text-lg font-semibold text-stone-900">

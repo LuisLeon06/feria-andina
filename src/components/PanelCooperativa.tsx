@@ -461,7 +461,7 @@ export function PanelCooperativa({
               </p>
             ) : (
               <div className="overflow-x-auto border border-stone-200 rounded-xl">
-                <table className="w-full text-left border-collapse">
+                <table className="tabla-adaptable w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-stone-200 bg-stone-50 text-xs font-medium text-stone-500">
                       <th className="py-3 px-4">Producto</th>
@@ -473,22 +473,24 @@ export function PanelCooperativa({
                   <tbody className="divide-y divide-stone-200 text-sm">
                     {productosPropios.map((prod) => (
                       <tr key={prod.id} className="hover:bg-stone-50/70">
-                        <td className="py-3 px-4">
-                          <span className="font-medium text-stone-900 block">
-                            {prod.nombre}
-                          </span>
-                          <span className="text-xs text-stone-500">
-                            {prod.categoria} · {prod.unidad}
-                          </span>
+                        <td data-etiqueta="Producto" className="py-3 px-4">
+                          <div>
+                            <span className="font-medium text-stone-900 block">
+                              {prod.nombre}
+                            </span>
+                            <span className="text-xs text-stone-500">
+                              {prod.categoria} · {prod.unidad}
+                            </span>
+                          </div>
                         </td>
-                        <td className="py-3 px-4 font-mono-tabular whitespace-nowrap">
+                        <td data-etiqueta="Precio" className="py-3 px-4 font-mono-tabular whitespace-nowrap">
                           {formatearMoneda(prod.precio)}
                         </td>
-                        <td className="py-3 px-4 font-mono-tabular whitespace-nowrap">
+                        <td data-etiqueta="Stock" className="py-3 px-4 font-mono-tabular whitespace-nowrap">
                           {prod.stockDisponible} u.
                         </td>
-                        <td className="py-3 px-4 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center gap-1">
+                        <td data-etiqueta="Acciones" className="py-3 px-4 text-right whitespace-nowrap">
+                          <div className="inline-flex flex-wrap items-center justify-end gap-1">
                             <button
                               type="button"
                               onClick={() => iniciarEdicion(prod)}
@@ -539,7 +541,7 @@ export function PanelCooperativa({
             </p>
           ) : (
             <div className="overflow-x-auto border border-stone-200 rounded-xl">
-              <table className="w-full text-left border-collapse">
+              <table className="tabla-adaptable w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-stone-200 bg-stone-50 text-xs font-medium text-stone-500">
                     <th className="py-3 px-4">Pedido</th>
@@ -555,31 +557,33 @@ export function PanelCooperativa({
                     const siguiente = obtenerSiguienteEstado(ped.estado);
                     return (
                       <tr key={ped.id} className="hover:bg-stone-50/70">
-                        <td className="py-3.5 px-4 font-mono-tabular font-semibold text-stone-900 whitespace-nowrap">
+                        <td data-etiqueta="Pedido" className="py-3.5 px-4 font-mono-tabular font-semibold text-stone-900 whitespace-nowrap">
                           #{ped.id}
                         </td>
-                        <td className="py-3.5 px-4">
-                          <span className="font-medium text-stone-900 block">
-                            {ped.compradorNombre}
-                          </span>
-                          <span className="text-xs text-stone-500 font-mono-tabular">
-                            {ped.compradorContacto}
-                          </span>
+                        <td data-etiqueta="Comprador" className="py-3.5 px-4">
+                          <div>
+                            <span className="font-medium text-stone-900 block">
+                              {ped.compradorNombre}
+                            </span>
+                            <span className="text-xs text-stone-500 font-mono-tabular">
+                              {ped.compradorContacto}
+                            </span>
+                          </div>
                         </td>
-                        <td className="py-3.5 px-4 text-xs text-stone-700">
+                        <td data-etiqueta="Detalle" className="py-3.5 px-4 text-xs text-stone-700">
                           {ped.items
                             .map((i) => `${i.cantidad}x ${i.productoNombre}`)
                             .join(' · ')}
                         </td>
-                        <td className="py-3.5 px-4 whitespace-nowrap">
+                        <td data-etiqueta="Estado actual" className="py-3.5 px-4 whitespace-nowrap">
                           <span className="text-xs font-semibold text-stone-800 capitalize">
                             {ped.estado}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono-tabular font-semibold whitespace-nowrap">
+                        <td data-etiqueta="Total" className="py-3.5 px-4 text-right font-mono-tabular font-semibold whitespace-nowrap">
                           {formatearMoneda(ped.total)}
                         </td>
-                        <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                        <td data-etiqueta="Siguiente paso" className="py-3.5 px-4 text-right whitespace-nowrap">
                           {siguiente ? (
                             <button
                               type="button"

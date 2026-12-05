@@ -419,10 +419,10 @@ function ContenidoFeriaAndina() {
                 entregado.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
                 <a
                   href="#catalogo"
-                  className="min-h-[42px] inline-flex items-center px-5 py-2.5 bg-amber-800 hover:bg-amber-900 text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
+                  className="min-h-[42px] inline-flex items-center justify-center px-5 py-2.5 bg-amber-800 hover:bg-amber-900 text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
                 >
                   Explorar catálogo
                 </a>
@@ -430,7 +430,7 @@ function ContenidoFeriaAndina() {
                   <button
                     type="button"
                     onClick={() => setLoginAbierto(true)}
-                    className="min-h-[42px] px-5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-900 text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                    className="min-h-[42px] px-5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-900 text-sm font-medium rounded-lg transition-colors cursor-pointer text-center"
                   >
                     Acceso cooperativas y compradores
                   </button>
@@ -461,28 +461,40 @@ function ContenidoFeriaAndina() {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 bg-white border border-stone-200 rounded-xl p-4 sm:p-5">
-            <div>
+            <div className="min-w-0">
               <span className="block text-xs text-stone-500">Cooperativas activas</span>
-              <span className="text-lg sm:text-xl font-semibold font-mono-tabular text-stone-900">
-                {cooperativas.length || 2} organizaciones
+              <span className="flex flex-wrap items-baseline gap-x-1.5">
+                <span className="text-lg sm:text-xl font-semibold font-mono-tabular text-stone-900">
+                  {cooperativas.length || 2}
+                </span>
+                <span className="text-xs sm:text-sm text-stone-500">organizaciones</span>
               </span>
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="block text-xs text-stone-500">Productos publicados</span>
-              <span className="text-lg sm:text-xl font-semibold font-mono-tabular text-stone-900">
-                {catalogo.length} referencias
+              <span className="flex flex-wrap items-baseline gap-x-1.5">
+                <span className="text-lg sm:text-xl font-semibold font-mono-tabular text-stone-900">
+                  {catalogo.length}
+                </span>
+                <span className="text-xs sm:text-sm text-stone-500">referencias</span>
               </span>
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="block text-xs text-stone-500">Stock disponible total</span>
-              <span className="text-lg sm:text-xl font-semibold font-mono-tabular text-stone-900">
-                {stockTotalCatalogo} unidades
+              <span className="flex flex-wrap items-baseline gap-x-1.5">
+                <span className="text-lg sm:text-xl font-semibold font-mono-tabular text-stone-900">
+                  {stockTotalCatalogo}
+                </span>
+                <span className="text-xs sm:text-sm text-stone-500">unidades</span>
               </span>
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="block text-xs text-stone-500">Unidades en carrito</span>
-              <span className="text-lg sm:text-xl font-semibold font-mono-tabular text-amber-800">
-                {totalUnidadesCarrito} seleccionadas
+              <span className="flex flex-wrap items-baseline gap-x-1.5">
+                <span className="text-lg sm:text-xl font-semibold font-mono-tabular text-amber-800">
+                  {totalUnidadesCarrito}
+                </span>
+                <span className="text-xs sm:text-sm text-stone-500">seleccionadas</span>
               </span>
             </div>
           </div>
@@ -751,7 +763,7 @@ function ContenidoFeriaAndina() {
               </p>
             ) : (
               <div className="overflow-x-auto bg-white border border-stone-200 rounded-xl">
-                <table className="w-full text-left border-collapse">
+                <table className="tabla-adaptable w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-stone-200 text-xs font-medium text-stone-500 bg-stone-50">
                       <th className="py-3.5 px-4">Pedido</th>
@@ -764,23 +776,23 @@ function ContenidoFeriaAndina() {
                   <tbody className="divide-y divide-stone-200 text-sm">
                     {pedidosUsuario.map((pedido) => (
                       <tr key={pedido.id} className="hover:bg-stone-50/80">
-                        <td className="py-3.5 px-4 font-mono-tabular font-medium text-stone-900 whitespace-nowrap">
+                        <td data-etiqueta="Pedido" className="py-3.5 px-4 font-mono-tabular font-medium text-stone-900 whitespace-nowrap">
                           #{pedido.id}
                         </td>
-                        <td className="py-3.5 px-4 text-stone-800 whitespace-nowrap">
+                        <td data-etiqueta="Cooperativa" className="py-3.5 px-4 text-stone-800 whitespace-nowrap">
                           {pedido.cooperativaNombre}
                         </td>
-                        <td className="py-3.5 px-4 text-xs text-stone-700">
+                        <td data-etiqueta="Productos" className="py-3.5 px-4 text-xs text-stone-700">
                           {pedido.items
                             .map((item) => `${item.cantidad}x ${item.productoNombre}`)
                             .join(' · ')}
                         </td>
-                        <td className="py-3.5 px-4 whitespace-nowrap">
+                        <td data-etiqueta="Estado" className="py-3.5 px-4 whitespace-nowrap">
                           <span className="text-xs font-semibold text-amber-900 capitalize">
                             {pedido.estado}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono-tabular font-semibold text-stone-900 whitespace-nowrap">
+                        <td data-etiqueta="Total" className="py-3.5 px-4 text-right font-mono-tabular font-semibold text-stone-900 whitespace-nowrap">
                           {formatearMoneda(pedido.total)}
                         </td>
                       </tr>
