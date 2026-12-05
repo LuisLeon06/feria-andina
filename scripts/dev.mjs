@@ -19,9 +19,9 @@ function iniciarComando(nombre, lineaComando) {
   return proc;
 }
 
-console.log('Iniciando Feria Andina -> Frontend: http://localhost:3000/ | API: http://localhost:3001/api/salud');
+console.log('Iniciando Feria Andina -> Frontend: http://localhost:3000/ (o http://127.0.0.1:3000/)');
 iniciarComando('api', 'npx tsx watch server/index.ts');
-iniciarComando('web', 'npx vite --port=3000 --host=0.0.0.0');
+iniciarComando('web', 'npx vite --port=3000 --host --open');
 
 function cerrarTodo() {
   for (const proc of procesos) {

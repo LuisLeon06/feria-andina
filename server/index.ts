@@ -44,7 +44,7 @@ async function iniciarServidor(): Promise<void> {
     });
   }
 
-  app.listen(puerto, '0.0.0.0', () => {
+  app.listen(puerto, () => {
     console.log(
       `[Feria Andina API] Escuchando en http://localhost:${puerto} (motor: ${conexion.motor})`
     );

@@ -43,7 +43,18 @@ function leerSesionGuardada(): SesionActiva | null {
   try {
     const raw = window.localStorage.getItem(CLAVE_STORAGE_SESION);
     if (!raw) return null;
-    return JSON.parse(raw) as SesionActiva;
+    const parseado = JSON.parse(raw) as Partial<SesionActiva>;
+    if (
+      !parseado ||
+      typeof parseado.token !== 'string' ||
+      !parseado.usuario ||
+      typeof parseado.usuario.nombre !== 'string' ||
+      (parseado.usuario.rol !== 'cooperativa' && parseado.usuario.rol !== 'comprador')
+    ) {
+      window.localStorage.removeItem(CLAVE_STORAGE_SESION);
+      return null;
+    }
+    return parseado as SesionActiva;
   } catch {
     return null;
   }
@@ -86,13 +97,17 @@ function ContenidoFeriaAndina() {
         obtenerCooperativasApi(),
         obtenerProductosApi(),
       ]);
-      setCooperativas(listaCoops);
-      setCatalogo(listaProds);
-      sincronizarCatalogo(listaProds);
+      if (Array.isArray(listaCoops)) {
+        setCooperativas(listaCoops);
+      }
+      if (Array.isArray(listaProds)) {
+        setCatalogo(listaProds);
+        sincronizarCatalogo(listaProds);
+      }
 
       if (sesion?.token) {
         const misPedidos = await obtenerPedidosApi(sesion.token);
-        setPedidosUsuario(misPedidos);
+        setPedidosUsuario(Array.isArray(misPedidos) ? misPedidos : []);
       } else {
         setPedidosUsuario([]);
       }
