@@ -4,15 +4,57 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { defineConfig } from 'vite';
+import { defineConfig, type Connect, type Plugin } from 'vite';
 
 const raizProyecto = path.dirname(fileURLToPath(import.meta.url));
+
+// Otros proyectos servidos antes en este mismo puerto (p. ej. PWAs con vite-plugin-pwa)
+// pueden dejar un Service Worker que intercepta la navegación y deja la pantalla en blanco.
+// Cuando el navegador busca actualizaciones de ese SW, respondemos con uno que se desinstala.
+const RUTA_SERVICE_WORKER = /^\/(?:[\w-]*-)?(?:sw|service-?worker)\.js$/i;
+const SERVICE_WORKER_AUTODESTRUCTIVO = `self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (evento) => {
+  evento.waitUntil((async () => {
+    const claves = await caches.keys();
+    await Promise.all(claves.map((clave) => caches.delete(clave)));
+    await self.registration.unregister();
+    const ventanas = await self.clients.matchAll({ type: 'window' });
+    ventanas.forEach((ventana) => ventana.navigate(ventana.url));
+  })());
+});
+`;
+
+const desinstalarServiceWorkersAjenos: Connect.NextHandleFunction = (req, res, next) => {
+  const ruta = (req.url ?? '').split('?')[0];
+  if (!RUTA_SERVICE_WORKER.test(ruta)) {
+    next();
+    return;
+  }
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.end(SERVICE_WORKER_AUTODESTRUCTIVO);
+};
+
+function limpiarServiceWorkersAjenos(): Plugin {
+  return {
+    name: 'limpiar-service-workers-ajenos',
+    configureServer(servidor) {
+      servidor.middlewares.use(desinstalarServiceWorkersAjenos);
+    },
+    configurePreviewServer(servidor) {
+      servidor.middlewares.use(desinstalarServiceWorkersAjenos);
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      limpiarServiceWorkersAjenos(),
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
