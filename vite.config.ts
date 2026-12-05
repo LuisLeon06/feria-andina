@@ -29,6 +29,9 @@ export default defineConfig(() => {
         },
       },
     ],
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+    },
     resolve: {
       alias: {
         '@': path.resolve(raizProyecto, '.'),
@@ -36,8 +39,8 @@ export default defineConfig(() => {
     },
     server: {
       host: true,
-      hmr: process.env.DISABLE_HMR !== 'true',
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      port: 3000,
+      hmr: true,
       proxy: {
         '/api': {
           target: `http://127.0.0.1:${process.env.API_PORT || '3001'}`,
