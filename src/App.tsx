@@ -630,7 +630,7 @@ function ContenidoFeriaAndina() {
                     : 'Seleccioná productos de una cooperativa'}
                 </p>
               </div>
-              <span className="text-sm font-mono-tabular font-semibold text-amber-800">
+              <span className="text-sm font-mono-tabular font-semibold text-amber-800 whitespace-nowrap shrink-0">
                 {totalUnidadesCarrito} {totalUnidadesCarrito === 1 ? 'ítem' : 'ítems'}
               </span>
             </div>

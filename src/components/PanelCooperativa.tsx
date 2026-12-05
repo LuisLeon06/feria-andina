@@ -697,7 +697,7 @@ export function PanelCooperativa({
                     <p className="text-xs text-stone-500 py-4">Sin períodos registrados aún.</p>
                   ) : (
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse">
+                      <table className="tabla-adaptable w-full text-left border-collapse">
                         <thead>
                           <tr className="border-b border-stone-200 text-xs font-medium text-stone-500">
                             <th className="py-2.5 pr-3">Mes</th>
@@ -708,17 +708,19 @@ export function PanelCooperativa({
                         <tbody className="divide-y divide-stone-200 text-sm">
                           {resumenVentas.ventasPorMes.map((mesItem) => (
                             <tr key={mesItem.periodo}>
-                              <td className="py-3 pr-3 font-medium text-stone-900">
-                                {NOMBRES_MESES[mesItem.mes] ?? `Mes ${mesItem.mes}`}{' '}
-                                {mesItem.anio}
-                                <span className="block text-[11px] font-mono-tabular text-stone-500">
-                                  {mesItem.periodo}
-                                </span>
+                              <td data-etiqueta="Mes" className="py-3 pr-3 font-medium text-stone-900">
+                                <div>
+                                  {NOMBRES_MESES[mesItem.mes] ?? `Mes ${mesItem.mes}`}{' '}
+                                  {mesItem.anio}
+                                  <span className="block text-[11px] font-mono-tabular text-stone-500">
+                                    {mesItem.periodo}
+                                  </span>
+                                </div>
                               </td>
-                              <td className="py-3 px-3 font-mono-tabular text-stone-700">
+                              <td data-etiqueta="Pedidos" className="py-3 px-3 font-mono-tabular text-stone-700">
                                 {mesItem.cantidadPedidos}
                               </td>
-                              <td className="py-3 pl-3 text-right font-mono-tabular font-semibold text-stone-900 whitespace-nowrap">
+                              <td data-etiqueta="Facturación" className="py-3 pl-3 text-right font-mono-tabular font-semibold text-stone-900 whitespace-nowrap">
                                 {formatearMoneda(mesItem.ingresosTotales)}
                               </td>
                             </tr>
