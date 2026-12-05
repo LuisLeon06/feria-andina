@@ -128,6 +128,7 @@ npm test
 - Medición de impacto de IA: [`docs/impacto.md`](./docs/impacto.md)
 - Cheatsheet del equipo: [`docs/cheatsheet.md`](./docs/cheatsheet.md)
 - Biblioteca de skills: [`.agents/skills/`](./.agents/skills/)
+- Estructura de carpetas y archivos: [`docs/ESTRUCTURA.md`](./docs/ESTRUCTURA.md)
 - Historial de versiones: [`CHANGELOG.md`](./CHANGELOG.md)
 - Informe ejecutivo PDF: [`docs/entrega/ENTREGA_FINAL_FERIA_ANDINA.pdf`](./docs/entrega/ENTREGA_FINAL_FERIA_ANDINA.pdf)
 

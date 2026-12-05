@@ -1,6 +1,6 @@
 # Bitácora de Uso de Inteligencia Artificial · Feria Andina
 
-Registro retrospectivo y verificable de las interacciones con **Antigravity** durante la construcción de **Feria Andina**, reconstruido a partir del código fuente real, marcas de tiempo de archivos, commits históricos y registros de sesión.
+Registro retrospectivo y verificable de las interacciones con **Antigravity** (y, en la etapa final, con **Devin**) durante la construcción de **Feria Andina**, reconstruido a partir del código fuente real, marcas de tiempo de archivos, commits históricos y registros de sesión.
 
 > **Criterio metodológico de transparencia:** Cada entrada distingue explícitamente si proviene de **evidencia directa verificable** (timestamps de sesión y commits de Git) o si algún dato requiere confirmación humana. No se inventan fechas, prompts ni verificaciones.
 
@@ -62,6 +62,18 @@ Registro retrospectivo y verificable de las interacciones con **Antigravity** du
   2. Al correr `npm test` por primera vez (15/18 verdes, 3 fallos), Supertest detectó un error `500` en `POST /api/pedidos` porque `SET stock_disponible = stock_disponible - $1` reutilizaba `$1` en una resta aritmética cuyo tipo `pg-mem` no infería y además `obtenerPedidoPorId` se llamaba antes de liberar el cliente transaccional. Se refactorizó a control optimista explícito (`SET stock_disponible = $1 WHERE id = $2 AND stock_disponible = $3`) liberando el cliente en `finally` antes de leer el pedido hidratado.
 - **Cómo se verificó:** Re-ejecución limpia de `npm run lint`, `npm test` (unitarios, integración y recorrido punta a punta) y `npm run build`.
 
+### Entrada 5 · Pantalla en blanco en desarrollo y adaptación a celulares
+- **Fecha verificada:** `2026-12-04` (entre las 22:45 y las 23:45 ART).
+- **Quién participó:** Luis Emanuel León.
+- **Herramienta utilizada:** Devin (Cognition AI).
+- **Prompt utilizado:** "solucioname eso, no quiero ningun aviso, quiero que compile 100%" (pantalla en blanco en `localhost:3000`) y luego "no es 100% adaptable con telefonos celulares".
+- **Qué propuso la IA:**
+  1. Revisar el perfil real de Chrome antes de tocar código: encontró un *Service Worker* de otro proyecto PWA (`dev-sw.js` + Workbox) registrado en `localhost:3000` que servía su HTML cacheado, por eso los intentos anteriores (IPv6, `translate="no"`, aviso ante Live Server, `ErrorBoundary`) no resolvían el problema.
+  2. Responder desde `vite.config.ts` a esas rutas con un Service Worker que borra sus cachés y se desinstala (commit `936c33f`) y enviar `Clear-Site-Data: "cache"` al servir el HTML en desarrollo (commit `5e62db7`).
+  3. Auditar la interfaz a 320, 360, 375, 414 y 768 px con un navegador automatizado y corregir lo detectado: métricas que invadían la columna vecina, un botón fuera de pantalla a 320 px, tablas con desplazamiento horizontal y el modal de login sin scroll (commits `4bc74b2` y `af3ad6d`).
+- **Decisión:** **Aceptado**.
+- **Cómo se verificó:** reproducción del Service Worker en un Chrome de prueba (pantalla en blanco sin el fix, app renderizada con el fix), auditoría sin desbordamientos en todos los anchos, `npm run lint`, `npm test` (19/19) y `npm run build`.
+
 ---
 
 ## 2. Resumen de Limitaciones y Errores Encontrados en el Código Generado por IA
@@ -73,3 +85,5 @@ Registro retrospectivo y verificable de las interacciones con **Antigravity** du
 | **27/11/2026** | Rutas excesivamente anidadas (`/cooperativas/:id/pedidos`) cuando el prompt no fijó convención de URLs. | Desajuste entre documentación previa y endpoints esperados. | Unificación a rutas planas REST (`/api/productos`, `/api/pedidos`, `/api/ventas/resumen`). |
 | **04/12/2026** | Clases `ErrorHttpDominio` y `ErrorClienteApi` pasaban `mensaje` a `super(mensaje)` sin declarar la propiedad pública `.mensaje`. | Error de compilación TypeScript en 7 puntos del proyecto. | Declaración explícita de `public readonly mensaje: string` verificada con `tsc --noEmit`. |
 | **04/12/2026** | El primer workflow de GitHub Actions (Run `#47440613813`) falló en Ubuntu al usar `npm ci` sobre Node 22 con un `package-lock.json` generado en Windows (`win32-x64`). | El pipeline remoto cortaba en el paso de instalación sin llegar a correr tests. | Ajuste en `.github/workflows/ci.yml` a Node 24 y resolución limpia de binarios Linux (commit `7cfe6fb`), verificado en verde en Run `#47440954280`. |
+| **04/12/2026** | Los primeros arreglos de la pantalla en blanco atacaban síntomas (IPv6, traductor, Live Server) y no la causa real. | La app seguía en blanco en el navegador del autor aunque compilaba sin errores. | Diagnóstico del Service Worker ajeno en el perfil de Chrome y limpieza automática desde `vite.config.ts` (commits `936c33f` y `5e62db7`). |
+| **04/12/2026** | La interfaz se declaraba responsive pero no se había auditado en anchos de celular reales. | Textos encimados y tablas con scroll horizontal en teléfonos. | Auditoría a 320–768 px y tablas convertidas en tarjetas en pantallas angostas (commits `4bc74b2` y `af3ad6d`). |

@@ -138,6 +138,32 @@
       color: #065f46;
       font-weight: 700;
     }
+    figure {
+      margin: 10px 0 16px 0;
+      page-break-inside: avoid;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      border: 1px solid #d6d3d1;
+      border-radius: 6px;
+    }
+    figcaption {
+      font-size: 8.5pt;
+      color: #57534e;
+      margin-top: 4px;
+    }
+    .fila-capturas {
+      display: flex;
+      gap: 10px;
+    }
+    .fila-capturas figure {
+      flex: 1;
+      margin: 0;
+    }
+    a {
+      color: #92400e;
+    }
     .salto-pagina {
       page-break-before: always;
     }
@@ -160,7 +186,8 @@
           <li>Chequeo estricto de TypeScript (<code>npm run lint</code>): <span class="ok">APROBADO (0 errores, sin uso de any)</span></li>
           <li>Suite de pruebas automatizadas (<code>npm test</code>): <span class="ok">APROBADA (19/19 tests verdes)</span></li>
           <li>Compilación de producción (<code>npm run build</code>): <span class="ok">APROBADA</span></li>
-          <li>Pipeline CI en GitHub Actions (Run <code>#47440954280</code>): <span class="ok">EJECUTADO Y EN VERDE</span></li>
+          <li>Pipeline CI en GitHub Actions (Run <code>#47468824826</code>, commit <code>af3ad6d</code>): <span class="ok">EJECUTADO Y EN VERDE</span></li>
+          <li>Vistas adaptadas a celular (320 a 414 px), tablet y escritorio sin desplazamiento horizontal: <span class="ok">VERIFICADO</span></li>
           <li>Recorrido funcional punta a punta (RF1 a RF5): <span class="ok">VERIFICADO</span></li>
         </ul>
       </div>
@@ -169,7 +196,8 @@
     <div class="meta-portada">
       <p><strong>Autor y responsable integral:</strong> Luis Emanuel León (<code>LuisLeon06</code>)</p>
       <p><strong>Modalidad de trabajo:</strong> Individual (Product Owner, Desarrollo Full-Stack, QA y Documentación)</p>
-      <p><strong>Asistente de IA utilizado:</strong> Antigravity</p>
+      <p><strong>Repositorio:</strong> <a href="https://github.com/LuisLeon06/feria-andina">github.com/LuisLeon06/feria-andina</a></p>
+      <p><strong>Asistentes de IA utilizados:</strong> Antigravity (desarrollo principal) y Devin de Cognition AI (correcciones finales de pantalla en blanco y adaptación a celulares)</p>
       <p><strong>Fecha de entrega:</strong> 4 de diciembre de 2026</p>
     </div>
   </section>
@@ -332,7 +360,9 @@
     Se configuró el archivo <code>.github/workflows/ci.yml</code> para ejecutarse automáticamente en cada
     <code>push</code> y <code>pull_request</code> hacia la rama <code>main</code>. El workflow levanta un
     contenedor real <code>postgres:16-alpine</code> con healthcheck y ejecuta en orden:
-    <code>npm ci</code>, <code>npm run lint</code>, <code>npm test</code> y <code>npm run build</code>.
+    instalación de dependencias para Linux (<code>rm -f package-lock.json &amp;&amp; npm install --no-audit --no-fund</code>,
+    porque el lockfile generado en Windows fija binarios opcionales de <code>win32-x64</code>), <code>npm run lint</code>,
+    <code>npm test</code> y <code>npm run build</code>.
   </p>
   <div class="caja">
     <p>
@@ -341,6 +371,13 @@
     </p>
     <p>
       En la primera corrida remota (Run <code>#47440613813</code>) se detectó un fallo real en el paso de instalación sobre Ubuntu debido a los binarios opcionales específicos de plataforma generados desde Windows en <code>package-lock.json</code>. Tras ajustar el workflow a <strong>Node.js 24</strong> con resolución nativa de binarios Linux (commit <code>7cfe6fb</code>), la corrida <strong>Run <code>#47440954280</code></strong> completó exitosamente en GitHub todos los pasos: contenedor <code>postgres:16-alpine</code>, instalación, <code>npm run lint</code>, <code>npm test</code> y <code>npm run build</code>.
+    </p>
+    <p>
+      Esas dos corridas pertenecen al repositorio original del curso. Tras migrar el proyecto al repositorio definitivo
+      <a href="https://github.com/LuisLeon06/feria-andina">LuisLeon06/feria-andina</a>, el pipeline volvió a ejecutarse
+      sobre el commit <code>af3ad6d</code> en la corrida
+      <a href="https://github.com/LuisLeon06/feria-andina/actions/runs/47468824826">Run <code>#47468824826</code></a>,
+      que terminó <span class="ok">en verde</span>.
     </p>
   </div>
 
@@ -356,7 +393,7 @@
   <h2 class="salto-pagina">10. Bitácora de Uso de IA y Problemas Reales Resueltos</h2>
   <p>
     El archivo <code>docs/bitacora.md</code> reconstruye con evidencia verificable las decisiones tomadas junto a
-    <strong>Antigravity</strong>. Entre los hallazgos técnicos reales detectados y corregidos durante las verificaciones destacan:
+    <strong>Antigravity</strong> y, en la etapa final, junto a <strong>Devin</strong>. Entre los hallazgos técnicos reales detectados y corregidos durante las verificaciones destacan:
   </p>
   <ol>
     <li><strong>Conflicto de dependencias iniciales (<code>ERESOLVE</code>):</strong> el template base incluía <code>esbuild@^0.25.0</code> junto a <code>vite@^8.3.0</code>, impidiendo <code>npm ci</code> limpio. Se actualizó <code>esbuild</code> a <code>^0.27.2</code>.</li>
@@ -364,6 +401,8 @@
     <li><strong>Alineación de rutas del contrato REST:</strong> en el Paso 2 del 27/11 la IA anidó rutas (<code>/cooperativas/:id/pedidos</code>); la revisión humana detectó el desajuste y unificó rutas planas (<code>POST /api/pedidos</code>).</li>
     <li><strong>Propiedad <code>.mensaje</code> en clases de error:</strong> detectado por <code>tsc --noEmit</code> al heredar de <code>Error</code> (que define <code>.message</code> en inglés).</li>
     <li><strong>Inferencia de parámetros SQL en resta de stock:</strong> detectado por Supertest en la primera corrida de integración (<code>stock_disponible - $1</code> en <code>pg-mem</code>); resuelto mediante actualización atómica con control optimista (<code>SET stock_disponible = $1 WHERE id = $2 AND stock_disponible = $3</code>).</li>
+    <li><strong>Pantalla en blanco en <code>localhost:3000</code>:</strong> los primeros intentos (escuchar en IPv4 e IPv6, <code>lang="es" translate="no"</code>, aviso ante Live Server y un <code>ErrorBoundary</code>) no resolvían la causa raíz. La revisión del perfil de Chrome mostró un <em>Service Worker</em> de otro proyecto PWA registrado en el mismo puerto que servía su HTML cacheado. Se resolvió en <code>vite.config.ts</code> respondiendo a esas rutas con un Service Worker que borra sus cachés y se desinstala (commit <code>936c33f</code>), y vaciando la caché HTTP del navegador en desarrollo con <code>Clear-Site-Data</code> (commit <code>5e62db7</code>).</li>
+    <li><strong>Adaptación real a celulares:</strong> una auditoría automatizada a 320, 360, 375, 414 y 768 px detectó métricas que invadían la columna vecina, un botón que se salía de la pantalla a 320 px y tablas con desplazamiento horizontal. Se corrigió separando número y unidad en las métricas y mostrando las tablas como tarjetas con etiquetas en pantallas angostas (commits <code>4bc74b2</code> y <code>af3ad6d</code>).</li>
   </ol>
 
   <h2>11. Medición del Impacto de IA</h2>
@@ -381,13 +420,63 @@
     <li><strong>Cheatsheet en <code>docs/cheatsheet.md</code>:</strong> resume en una página los 5 prompts más efectivos, los scripts reales de <code>package.json</code>, las reglas de <code>AGENTS.md</code>, los fallos típicos de la IA y en qué puntos críticos (autorización multi-tenant, secretos y resultados de CI) nunca debe confiarse sin verificación empírica.</li>
   </ul>
 
-  <h2>13. Limitaciones Pendientes y Próximos Pasos</h2>
+  <h2 class="salto-pagina">13. Cómo Ejecutar y Probar la Aplicación</h2>
+  <ol>
+    <li>Clonar el repositorio: <code>git clone https://github.com/LuisLeon06/feria-andina.git</code></li>
+    <li>Instalar dependencias: <code>npm install</code> (Node.js 22 o superior).</li>
+    <li>Iniciar API y frontend con un solo comando: <code>npm run dev</code>. Sin <code>DATABASE_URL</code> la API usa el motor en memoria <code>pg-mem</code> con datos semilla.</li>
+    <li>Abrir <code>http://localhost:3000</code> (frontend). La API responde en <code>http://localhost:3001/api/salud</code>.</li>
+    <li>Verificar calidad: <code>npm run lint</code>, <code>npm test</code> y <code>npm run build</code>.</li>
+  </ol>
+  <table>
+    <thead>
+      <tr><th>Rol</th><th>Cuenta de prueba</th><th>Correo</th><th>Contraseña</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cooperativa</td><td>Manos de la Quebrada (Rosa Vilte)</td><td><code>rosa@manosquebrada.org</code></td><td><code>quechua2026</code></td></tr>
+      <tr><td>Cooperativa</td><td>Puna Viva (Juana Choque)</td><td><code>juana@punaviva.org</code></td><td><code>puna2026</code></td></tr>
+      <tr><td>Comprador</td><td>Martín Quispe</td><td><code>martin@comprador.com</code></td><td><code>comprador2026</code></td></tr>
+    </tbody>
+  </table>
+  <p>Son cuentas de demostración precargadas en la semilla local; no son credenciales de producción.</p>
+
+  <h2 class="salto-pagina">14. Capturas de la Aplicación</h2>
+  <h3>Escritorio</h3>
+  <figure>
+    <img src="capturas/escritorio-catalogo.png" alt="Catálogo con filtros y carrito lateral en escritorio" />
+    <figcaption>Catálogo filtrable por cooperativa y categoría, con el carrito lateral.</figcaption>
+  </figure>
+  <figure>
+    <img src="capturas/escritorio-pedidos-cooperativa.png" alt="Bandeja de pedidos de la cooperativa en escritorio" />
+    <figcaption>Bandeja de pedidos de la cooperativa con avance secuencial de estados (RF4).</figcaption>
+  </figure>
+  <figure>
+    <img src="capturas/escritorio-panel-ventas.png" alt="Panel de ventas por producto y por mes en escritorio" />
+    <figcaption>Panel de ventas por producto y por mes con datos reales (RF5).</figcaption>
+  </figure>
+  <h3 class="salto-pagina">Celular (375 px)</h3>
+  <div class="fila-capturas">
+    <figure>
+      <img src="capturas/celular-inicio.png" alt="Inicio en celular" />
+      <figcaption>Inicio.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/celular-carrito.png" alt="Carrito en celular" />
+      <figcaption>Carrito de una sola cooperativa.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/celular-pedidos-cooperativa.png" alt="Pedidos de la cooperativa en celular" />
+      <figcaption>Pedidos como tarjetas.</figcaption>
+    </figure>
+  </div>
+
+  <h2>15. Limitaciones Pendientes y Próximos Pasos</h2>
   <ul>
     <li><strong>Fuera del alcance del MVP por definición de negocio:</strong> cobros online y logística de envíos postales.</li>
-    <li><strong>Pendientes operativos manuales del autor:</strong> activar la regla de protección de la rama <code>main</code> desde la interfaz web de GitHub (requiriendo el check <em>Instalación, Lint, Tests y Build</em>) y completar su estimación personal sin IA en <code>docs/impacto.md</code>.</li>
+    <li><strong>Pendientes operativos manuales del autor:</strong> activar la regla de protección de la rama <code>main</code> del repositorio <code>LuisLeon06/feria-andina</code> desde la interfaz web de GitHub (requiriendo el check <em>Instalación, Lint, Tests y Build</em>) y completar su estimación personal sin IA en <code>docs/impacto.md</code>.</li>
   </ul>
 
-  <h2>14. Conclusiones y Aprendizajes</h2>
+  <h2>16. Conclusiones y Aprendizajes</h2>
   <p>
     Desarrollar <strong>Feria Andina</strong> asistido por IA permitió a un único desarrollador cubrir de extremo a extremo
     diseño UI responsive, API REST transaccional, seguridad criptográfica, suite de pruebas automatizadas y documentación
