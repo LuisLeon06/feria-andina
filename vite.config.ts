@@ -37,11 +37,23 @@ const desinstalarServiceWorkersAjenos: Connect.NextHandleFunction = (req, res, n
   res.end(SERVICE_WORKER_AUTODESTRUCTIVO);
 };
 
+// En desarrollo, cada carga del HTML vacía la caché HTTP del origen para que el navegador
+// nunca reutilice dependencias pre-empaquetadas viejas (servidas como `immutable`).
+const vaciarCacheNavegador: Connect.NextHandleFunction = (req, res, next) => {
+  const ruta = (req.url ?? '').split('?')[0];
+  const esDocumento = req.headers['sec-fetch-dest'] === 'document' || ruta === '/' || ruta === '/index.html';
+  if (req.method === 'GET' && esDocumento) {
+    res.setHeader('Clear-Site-Data', '"cache"');
+  }
+  next();
+};
+
 function limpiarServiceWorkersAjenos(): Plugin {
   return {
     name: 'limpiar-service-workers-ajenos',
     configureServer(servidor) {
       servidor.middlewares.use(desinstalarServiceWorkersAjenos);
+      servidor.middlewares.use(vaciarCacheNavegador);
     },
     configurePreviewServer(servidor) {
       servidor.middlewares.use(desinstalarServiceWorkersAjenos);
