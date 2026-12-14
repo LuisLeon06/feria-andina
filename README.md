@@ -4,6 +4,39 @@ Aplicación web full-stack desarrollada para que las cooperativas de productores
 
 ---
 
+## Caso de Estudio · Portfolio
+
+### El problema
+Las cooperativas artesanales y agroecológicas de la Quebrada y la Puna (como *Manos de la Quebrada* en Tilcara) venden habitualmente en ferias presenciales y por WhatsApp sin control centralizado de inventario. Como consecuencia, los pedidos se pierden entre chats, se venden piezas ya agotadas y las coordinadoras no cuentan con datos claros sobre qué productos ni qué meses generan más ventas.
+
+### Mi rol
+**Luis Emanuel León** — **Desarrollador Full-Stack** responsable de punta a punta del diseño de la base de datos relacional, la API REST en Node.js + Express + PostgreSQL, la interfaz responsive en React 19 + TypeScript estricto, la estrategia de seguridad y pruebas automatizadas, la configuración de CI en GitHub Actions y la documentación técnica (más la organización del backlog Scrum en GitHub Projects).
+
+### Decisión técnica clave
+Para cumplir con dos reglas críticas del negocio —*cada cooperativa administra únicamente lo suyo* y *si alguien pide más stock del disponible debe enterarse en el momento*— sin incorporar librerías externas innecesarias:
+1. **Aislamiento multi-cooperativa desde el servidor:** en toda operación protegida de catálogo, pedidos o ventas, `cooperativaId` se extrae exclusivamente del token firmado (HMAC-SHA256 con `node:crypto`) y nunca del cuerpo enviado por el cliente, respondiendo `403 ACCESO_DENEGADO_COOPERATIVA` ante cualquier intento cruzado.
+2. **Descuento atómico con control optimista:** `POST /api/pedidos` corre dentro de una transacción SQL (`BEGIN / COMMIT / ROLLBACK`) que actualiza el inventario con verificación optimista (`WHERE id = $2 AND stock_disponible = $3`) y revierte por completo devolviendo `409 STOCK_INSUFICIENTE` con el detalle exacto si falta stock.
+
+### Cómo usé la IA con criterio
+El desarrollo se realizó con **Antigravity** gobernado por reglas explícitas en [`AGENTS.md`](./AGENTS.md) y una biblioteca propia de 6 skills en [`.agents/skills/`](./.agents/skills/). Cada salida de la IA fue auditada con controles deterministas:
+- **Revisión de contrato:** detecté que la IA había anidado `POST /api/cooperativas/:id/pedidos` y lo corregí a `POST /api/pedidos` antes de implementar.
+- **Tipado estricto:** `tsc --noEmit` atrapó la omisión de la propiedad `.mensaje` en las clases de error personalizadas.
+- **Pruebas y CI reales:** Supertest detectó un error `500` por inferencia de parámetros SQL en `pg-mem`, y la primera corrida en GitHub Actions detectó un fallo de binarios nativos entre Windows y Ubuntu; ambos se corrigieron y verificaron en verde. Todo el registro está documentado en [`docs/bitacora.md`](./docs/bitacora.md).
+
+### Impacto y resultados verificados
+- **5/5 requerimientos funcionales implementados:** login con roles `cooperativa` y `comprador`, CRUD de productos y stock, pedidos por cooperativa única, secuencia estricta `recibido → preparado → entregado` y panel de ventas SQL por producto y por mes.
+- **19/19 pruebas automatizadas aprobadas** (unitarias, integración Supertest, componentes con Testing Library y recorrido completo de 8 pasos).
+- **0 errores de compilación** bajo TypeScript estricto (`strict: true`, cero `any`) y **CI en verde en GitHub Actions** sobre `postgres:16-alpine`.
+
+### Enlaces del proyecto
+- **Repositorio:** https://github.com/LuisLeon06/feria-andina
+- **Tablero Scrum / Kanban (GitHub Projects):** https://github.com/users/LuisLeon06/projects/1
+- **Especificación OpenAPI 3.0:** [`docs/openapi.yaml`](./docs/openapi.yaml)
+- **Pitch (Módulo 8 — presentación y guion 90 s):** [`docs/pitch-modulo-8.md`](./docs/pitch-modulo-8.md)
+- **Demo (guía de ejecución local y cuentas de prueba):** [`Cómo ejecutar frontend y backend`](#7-cómo-ejecutar-frontend-y-backend)
+
+---
+
 ## 1. Objetivo del MVP
 
 Las cooperativas artesanales y agroecológicas suelen vender en ferias presenciales y por WhatsApp sin registro unificado de inventario, lo que provoca pérdida de pedidos, sobreventa de piezas agotadas y desconocimiento sobre qué productos y meses generan mayores ingresos.

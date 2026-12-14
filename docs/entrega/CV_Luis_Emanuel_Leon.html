@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV · Luis Emanuel Leon Arancibia</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 14mm 10mm 14mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #1c1917;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      font-size: 8.85pt;
+      line-height: 1.35;
+    }
+    header {
+      border-bottom: 1.8px solid #1c1917;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 17.5pt;
+      margin: 0 0 1px 0;
+      letter-spacing: -0.01em;
+      color: #1c1917;
+    }
+    .rol {
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: #92400e;
+      margin: 0 0 4px 0;
+    }
+    .contacto {
+      font-size: 8.3pt;
+      color: #44403c;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+    }
+    .contacto a {
+      color: #1c1917;
+      text-decoration: none;
+      border-bottom: 1px solid #d6d3d1;
+    }
+    section {
+      margin-bottom: 7.5px;
+    }
+    h2 {
+      font-size: 9.3pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #92400e;
+      border-bottom: 1px solid #e7e5e4;
+      padding-bottom: 1.5px;
+      margin: 0 0 4.5px 0;
+    }
+    p {
+      margin: 0 0 3.5px 0;
+    }
+    .item {
+      margin-bottom: 5.5px;
+    }
+    .item-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 1px;
+    }
+    .item-titulo {
+      font-weight: 700;
+      font-size: 9.2pt;
+      color: #1c1917;
+    }
+    .item-fecha {
+      font-size: 8.2pt;
+      color: #57534e;
+      white-space: nowrap;
+    }
+    .item-sub {
+      font-size: 8.3pt;
+      color: #57534e;
+      margin-bottom: 2.5px;
+    }
+    .item-sub a {
+      color: #92400e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    ul {
+      margin: 2px 0 3px 15px;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 2px;
+    }
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.2pt;
+      background: #f5f5f4;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    strong {
+      color: #1c1917;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Luis Emanuel Leon Arancibia</h1>
+    <p class="rol">Programador Full-Stack Junior · Ciencia de Datos e IA</p>
+    <div class="contacto">
+      <span>Jujuy, Argentina</span>
+      <span>·</span>
+      <a href="mailto:lleon8039@gmail.com">lleon8039@gmail.com</a>
+      <span>·</span>
+      <span>+54 9 388 572-6574</span>
+      <span>·</span>
+      <a href="https://github.com/LuisLeon06">github.com/LuisLeon06</a>
+      <span>·</span>
+      <a href="https://github.com/LuisLeon06/feria-andina">github.com/LuisLeon06/feria-andina</a>
+      <span>·</span>
+      <a href="https://www.linkedin.com/in/luis-emanuel-leon-arancibia-54313a340">linkedin.com/in/luis-emanuel-leon-arancibia-54313a340</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Perfil Profesional</h2>
+    <p>
+      Programador Full-Stack Junior y estudiante de la Tecnicatura Superior en Ciencia de Datos e IA, con experiencia práctica en desarrollo web, bases de datos relacionales, dashboards operativos y automatización. Enfoque en TypeScript estricto, APIs REST seguras en Node.js/PostgreSQL, pruebas automatizadas e ingeniería asistida por IA con verificación técnica.
+    </p>
+  </section>
+
+  <section>
+    <h2>Proyecto Destacado</h2>
+    <div class="item">
+      <div class="item-cabecera">
+        <span class="item-titulo">Feria Andina — Plataforma Cooperativa de Catálogo, Pedidos y Ventas</span>
+        <span class="item-fecha">Nov 2026 – Dic 2026</span>
+      </div>
+      <p class="item-sub">
+        Desarrollador Full-Stack · React 19, TypeScript, Tailwind CSS v4, Node.js, Express, PostgreSQL, Vitest, GitHub Actions ·
+        <a href="https://github.com/LuisLeon06/feria-andina">Repositorio GitHub</a> ·
+        <a href="https://github.com/users/LuisLeon06/projects/1">Tablero Kanban</a>
+      </p>
+      <ul>
+        <li><strong>Diseñé e implementé</strong> la API REST en Express y PostgreSQL con 5 módulos funcionales (auth por roles, CRUD de productos, pedidos, estados y reportes), logrando aislamiento estricto entre cooperativas mediante tokens HMAC-SHA256 y bloqueos <code>403</code> verificados.</li>
+        <li><strong>Aseguré</strong> la consistencia del inventario con transacciones SQL (<code>BEGIN/COMMIT/ROLLBACK</code>) y control optimista de stock, evitando sobreventas mediante respuestas <code>409 STOCK_INSUFICIENTE</code> y contraseñas protegidas con <code>scrypt</code> + <code>timingSafeEqual</code>.</li>
+        <li><strong>Construí</strong> el panel de ventas con agregaciones SQL reales (por producto y por mes) y la interfaz responsive en React 19 + TypeScript estricto (<strong>0 errores, sin <code>any</code></strong>), respaldados por <strong>19 pruebas automatizadas</strong> (Vitest, Supertest, Testing Library), OpenAPI 3.0 y CI en verde en GitHub Actions sobre <code>postgres:16-alpine</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experiencia Profesional</h2>
+    <div class="item">
+      <div class="item-cabecera">
+        <span class="item-titulo">Programador Full-Stack &amp; Analista de Datos — Nortechly (Servi Car Robles)</span>
+        <span class="item-fecha">Dic 2025 – Jul 2026</span>
+      </div>
+      <ul>
+        <li><strong>Desarrollé</strong> un sistema web de control de ingreso y egreso vehicular junto con módulos de clientes, personal y vehículos, centralizando la gestión operativa diaria del taller.</li>
+        <li><strong>Automaticé</strong> la generación de comprobantes y <strong>creé</strong> dashboards de visualización de datos operativos para agilizar el seguimiento interno del negocio.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-cabecera">
+        <span class="item-titulo">Científico de Datos e IA / Programador Full-Stack (Práctica Profesional) — Agencia de Ciencia, Tecnología e Innovación de Jujuy</span>
+        <span class="item-fecha">Jun 2025 – Dic 2025</span>
+      </div>
+      <ul>
+        <li><strong>Diseñé y construí</strong> bases de datos relacionales y aplicaciones web privadas de gestión interna para instituciones educativas de la provincia de Jujuy, aplicando prácticas de Data Engineering para organizar y analizar información institucional.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Habilidades Técnicas</h2>
+    <p><strong>Lenguajes y Web:</strong> TypeScript (estricto), JavaScript, Python, SQL, C++, R · React 19, Node.js, Express, Tailwind CSS v4, Vite, OpenAPI 3.0.</p>
+    <p><strong>Bases de Datos y Datos:</strong> PostgreSQL, MySQL, MongoDB · Power BI, Tableau, Qlik, Excel.</p>
+    <p><strong>Calidad y Herramientas:</strong> Vitest, Supertest, React Testing Library, Git, GitHub Actions (CI/CD), Docker, Scrum / Kanban, VS Code, RStudio.</p>
+  </section>
+
+  <section>
+    <h2>Educación</h2>
+    <p><strong>Tecnicatura Superior en Ciencia de Datos e IA</strong> — IES N°7 "Populorum Progressio" <span class="item-fecha">(2024 – en curso)</span></p>
+    <p><strong>Desarrollo Web Full-Stack con IA</strong> — Alkemy <span class="item-fecha">(2026)</span> · <strong>Programación Web Full Stack (450 hs)</strong> — Digital House <span class="item-fecha">(2023)</span></p>
+  </section>
+
+  <section>
+    <h2>Otros Proyectos, Actividades e Idiomas</h2>
+    <ul>
+      <li><strong>Proyectos académicos:</strong> creador de <em>Popuchat</em> (IES N°7), sistema de predicción de préstamos bancarios y simulador de recepción/segmentación de llamadas de emergencia (911).</li>
+      <li><strong>Actividades:</strong> Torneo de Programación UNJu (Edición II 2025 y Edición III 2026), Hackaton Argentina Space 2026 y Expositor en Expo Educativa de Jujuy (2024 y 2025).</li>
+      <li><strong>Idiomas:</strong> Español (Nativo) · Inglés (Básico / Intermedio).</li>
+    </ul>
+  </section>
+</body>
+</html>
