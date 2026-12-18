@@ -1,0 +1,52 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.estado {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background-color: #faf8f5;
+  border: 1px solid #e7e5e4;
+  color: #44403c;
+  font-size: 0.9375rem;
+}
+
+.error {
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 0.875rem;
+}
+
+.paginacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: #57534e;
+}
+
+.botonPagina {
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d6d3d1;
+  background-color: #ffffff;
+  color: #1c1917;
+  cursor: pointer;
+}
+
+.botonPagina:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
