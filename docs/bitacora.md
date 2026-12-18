@@ -76,6 +76,19 @@ Registro retrospectivo y verificable de las interacciones con **Antigravity** (y
 
 ---
 
+### Entrada 6 · Propuestas de la IA descartadas durante el desarrollo y la revisión
+- **Fecha verificada:** `2026-12-04` a `2026-12-18` (evidencia en `server/seguridad/cripto.ts`, `web/src/catalogo/`, `docs/bitacora-m3.md` y `docs/bitacora-m4.md`).
+- **Quién participó:** Luis Emanuel León.
+- **Herramienta utilizada:** Antigravity.
+- **Qué propuso la IA y se descartó:**
+  1. **Agregar dependencias externas de autenticación (`bcryptjs` / `jsonwebtoken`) y pasarela de pago/envíos:** **Descartado** porque `AGENTS.md` restringe sumar dependencias sin necesidad (se resolvió con `node:crypto` nativo: `scryptSync` + `timingSafeEqual` + HMAC-SHA256) y el Brief de Rosa excluye pagos y envíos del MVP.
+  2. **Guardar el listado compartido del catálogo en `useState` local con estilos inline en `web/src/catalogo/`:** **Descartado** porque incumplía la arquitectura acordada en el Módulo 3 (estado compartido en Redux Toolkit con `createAsyncThunk`, hooks tipados y estilos encapsulados en CSS Modules).
+  3. **Reemplazar el bucle `for..of` por `.reduce` y mover `ItemCarrito` a un archivo `types.ts` separado en `calcularTotal.ts` (sugerencia de code review del Módulo 4):** **Descartado** por no aportar mejora real de rendimiento ni legibilidad y sumar indirección innecesaria.
+- **Decisión:** **Descartado**.
+- **Cómo se verificó:** Revisión contra `AGENTS.md`, pruebas unitarias y de integración (`npm run check`, 46/46 tests en verde) y registro de veredictos en `docs/bitacora-m3.md` y `docs/bitacora-m4.md`.
+
+---
+
 ## 2. Resumen de Limitaciones y Errores Encontrados en el Código Generado por IA
 
 | Momento | Problema originado en generación con IA | Impacto si no se revisaba | Cómo se resolvió |

@@ -100,6 +100,19 @@ export function manejadorErrores(
     return;
   }
 
+  if (
+    err instanceof SyntaxError &&
+    'status' in err &&
+    (err as { status?: unknown }).status === 400
+  ) {
+    res.status(400).json({
+      error: 'JSON_INVALIDO',
+      mensaje: 'El cuerpo de la solicitud no es un JSON válido.',
+      detalles: [],
+    });
+    return;
+  }
+
   res.status(500).json({
     error: 'ERROR_INTERNO',
     mensaje: 'Ocurrió un error interno al procesar la solicitud.',
