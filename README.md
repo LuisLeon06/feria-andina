@@ -4,6 +4,19 @@ Aplicación web full-stack desarrollada para que las cooperativas de productores
 
 ---
 
+## Índice Rápido de Entregas (Alkemy)
+
+| Entrega / Módulo | Archivos y enlaces directos para corrección |
+| :--- | :--- |
+| **Módulo 1 · Repo IA y Comparativa (`calcularTotal`)** | [`AGENTS.md`](./AGENTS.md) · [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) · [`web/src/carrito/calcularTotal.ts`](./web/src/carrito/calcularTotal.ts) · [`docs/comparativa-m1.md`](./docs/comparativa-m1.md) · Ramas `feat/m1-copilot` y `feat/m1-antigravity` |
+| **Clase 2 · Modelo SQL y Contrato API** | [`docs/historico-clase-2/paso-1-modelo-datos.md`](./docs/historico-clase-2/paso-1-modelo-datos.md) · [`docs/historico-clase-2/paso-2-contrato-api.md`](./docs/historico-clase-2/paso-2-contrato-api.md) · [`docs/historico-clase-2/cadena.md`](./docs/historico-clase-2/cadena.md) |
+| **Módulo 7 · Backlog Scrum / Kanban** | [Tablero en GitHub Projects](https://github.com/users/LuisLeon06/projects/1) · [Issues `#1`–`#13`](https://github.com/LuisLeon06/feria-andina/issues) |
+| **Módulo 8 · Pitch y Plan de Aprendizaje** | [`docs/pitch-modulo-8.md`](./docs/pitch-modulo-8.md) · [`docs/plan-alex.md`](./docs/plan-alex.md) |
+| **Módulo 10/11 · Toolkit de Empleabilidad** | [Caso de Estudio (abajo)](#caso-de-estudio--portfolio) · [`docs/entrega/CV_Luis_Emanuel_Leon.pdf`](./docs/entrega/CV_Luis_Emanuel_Leon.pdf) · [`docs/entrega/kit_empleabilidad.md`](./docs/entrega/kit_empleabilidad.md) |
+| **Entrega Final MVP (RF1–RF5, Tests, CI y PDF)** | [`docs/entrega/ENTREGA_FINAL_FERIA_ANDINA.pdf`](./docs/entrega/ENTREGA_FINAL_FERIA_ANDINA.pdf) · [`docs/openapi.yaml`](./docs/openapi.yaml) · [`docs/bitacora.md`](./docs/bitacora.md) · [`docs/impacto.md`](./docs/impacto.md) · [`docs/cheatsheet.md`](./docs/cheatsheet.md) · [`.agents/skills/`](./.agents/skills/) |
+
+---
+
 ## Caso de Estudio · Portfolio
 
 ### El problema
