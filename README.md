@@ -9,6 +9,7 @@ Aplicación web full-stack desarrollada para que las cooperativas de productores
 | Entrega / Módulo | Archivos y enlaces directos para corrección |
 | :--- | :--- |
 | **Módulo 1 · Repo IA y Comparativa (`calcularTotal`)** | [`AGENTS.md`](./AGENTS.md) · [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) · [`web/src/carrito/calcularTotal.ts`](./web/src/carrito/calcularTotal.ts) · [`docs/comparativa-m1.md`](./docs/comparativa-m1.md) · Ramas `feat/m1-copilot` y `feat/m1-antigravity` |
+| **Módulo 2 · Skills v1 y Cadena API Pedidos** | [`.agents/skills/nuevo-endpoint/`](./.agents/skills/nuevo-endpoint/SKILL.md) · [`.agents/skills/debug-error/`](./.agents/skills/debug-error/SKILL.md) · [`.agents/skills/refactor-seguro/`](./.agents/skills/refactor-seguro/SKILL.md) · [`docs/api-pedidos.md`](./docs/api-pedidos.md) · [`docs/bitacora-m2.md`](./docs/bitacora-m2.md) |
 | **Clase 2 · Modelo SQL y Contrato API** | [`docs/historico-clase-2/paso-1-modelo-datos.md`](./docs/historico-clase-2/paso-1-modelo-datos.md) · [`docs/historico-clase-2/paso-2-contrato-api.md`](./docs/historico-clase-2/paso-2-contrato-api.md) · [`docs/historico-clase-2/cadena.md`](./docs/historico-clase-2/cadena.md) |
 | **Módulo 7 · Backlog Scrum / Kanban** | [Tablero en GitHub Projects](https://github.com/users/LuisLeon06/projects/1) · [Issues `#1`–`#13`](https://github.com/LuisLeon06/feria-andina/issues) |
 | **Módulo 8 · Pitch y Plan de Aprendizaje** | [`docs/pitch-modulo-8.md`](./docs/pitch-modulo-8.md) · [`docs/plan-alex.md`](./docs/plan-alex.md) |
