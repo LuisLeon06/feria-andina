@@ -250,6 +250,74 @@ components:
                 type: number
 
 paths:
+  /productos:
+    get:
+      tags: [Productos]
+      summary: Catálogo paginado de productos de una cooperativa (Módulo 3)
+      description: Filtra obligatoriamente por cooperativaId, pagina de a 20 registros usando consultas SQL parametrizadas y devuelve únicamente las columnas utilizadas por el frontend.
+      parameters:
+        - in: query
+          name: cooperativaId
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          description: Identificador obligatorio de la cooperativa
+        - in: query
+          name: pagina
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Número de página (20 ítems por página)
+      responses:
+        '200':
+          description: Página de productos de la cooperativa
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, pagina, porPagina, total]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, nombre, precio, stock, categoria, unidad, imagenUrl]
+                      properties:
+                        id:
+                          type: integer
+                        nombre:
+                          type: string
+                        precio:
+                          type: number
+                        stock:
+                          type: integer
+                        categoria:
+                          type: string
+                        unidad:
+                          type: string
+                        imagenUrl:
+                          type: string
+                  pagina:
+                    type: integer
+                  porPagina:
+                    type: integer
+                    example: 20
+                  total:
+                    type: integer
+        '400':
+          description: Parámetro cooperativaId faltante o inválido, o pagina inválida
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error]
+                properties:
+                  error:
+                    type: string
+
   /api/salud:
     get:
       tags: [Sistema]

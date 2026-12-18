@@ -88,6 +88,23 @@ function normalizarFechaIso(valor: Date | string): string {
   return valor instanceof Date ? valor.toISOString() : new Date(valor).toISOString();
 }
 
+export interface ProductoCatalogoResumen {
+  id: number;
+  nombre: string;
+  precio: number;
+  stock: number;
+  categoria: CategoriaProducto;
+  unidad: string;
+  imagenUrl: string;
+}
+
+export interface RespuestaCatalogoPaginado {
+  items: ProductoCatalogoResumen[];
+  pagina: number;
+  porPagina: number;
+  total: number;
+}
+
 export class TiendaServicio {
   private readonly pool: pg.Pool;
 
@@ -200,6 +217,57 @@ export class TiendaServicio {
     );
 
     return res.rows.map(mapearProductoDto);
+  }
+
+  /**
+   * Lista productos activos de una cooperativa con paginación de a 20 registros,
+   * consultando únicamente las columnas requeridas por el catálogo del front.
+   */
+  async listarProductosCatalogoPaginado(
+    cooperativaId: number,
+    pagina: number
+  ): Promise<RespuestaCatalogoPaginado> {
+    const porPagina = 20;
+    const offset = (pagina - 1) * porPagina;
+
+    const conteoRes = await this.pool.query<{ total: string | number }>(
+      `SELECT COUNT(*) AS total
+       FROM productos
+       WHERE eliminado = FALSE AND cooperativa_id = $1`,
+      [cooperativaId]
+    );
+
+    const filasRes = await this.pool.query<{
+      id: number;
+      nombre: string;
+      precio: string | number;
+      stock_disponible: number;
+      categoria: CategoriaProducto;
+      unidad: string;
+      imagen_url: string;
+    }>(
+      `SELECT id, nombre, precio, stock_disponible, categoria, unidad, imagen_url
+       FROM productos
+       WHERE eliminado = FALSE AND cooperativa_id = $1
+       ORDER BY id ASC
+       LIMIT $2 OFFSET $3`,
+      [cooperativaId, porPagina, offset]
+    );
+
+    return {
+      items: filasRes.rows.map((fila) => ({
+        id: Number(fila.id),
+        nombre: fila.nombre,
+        precio: Number(fila.precio),
+        stock: Number(fila.stock_disponible),
+        categoria: fila.categoria,
+        unidad: fila.unidad,
+        imagenUrl: fila.imagen_url,
+      })),
+      pagina,
+      porPagina,
+      total: Number(conteoRes.rows[0]?.total ?? 0),
+    };
   }
 
   async crearProducto(

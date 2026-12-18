@@ -69,6 +69,43 @@ export function crearApp(
     }
   });
 
+  /**
+   * GET /productos
+   * Entrega el catálogo paginado (de a 20) de una cooperativa obligatoria.
+   * Query: ?cooperativaId=<entero positivo obligatorio>&pagina=<entero positivo opcional, default 1>
+   * Respuestas: 200 con { items, pagina, porPagina, total } | 400 con { error } | 500 error genérico.
+   */
+  app.get('/productos', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const coopRaw = typeof req.query.cooperativaId === 'string' ? req.query.cooperativaId.trim() : '';
+      const cooperativaId = Number(coopRaw);
+      if (!coopRaw || !Number.isInteger(cooperativaId) || cooperativaId <= 0) {
+        res.status(400).json({
+          error: 'El parámetro cooperativaId es obligatorio y debe ser un entero positivo.',
+        });
+        return;
+      }
+
+      let pagina = 1;
+      if (req.query.pagina !== undefined) {
+        const paginaRaw = typeof req.query.pagina === 'string' ? req.query.pagina.trim() : '';
+        const paginaNum = Number(paginaRaw);
+        if (!paginaRaw || !Number.isInteger(paginaNum) || paginaNum <= 0) {
+          res.status(400).json({
+            error: 'El parámetro pagina debe ser un entero positivo.',
+          });
+          return;
+        }
+        pagina = paginaNum;
+      }
+
+      const resultado = await servicio.listarProductosCatalogoPaginado(cooperativaId, pagina);
+      res.status(200).json(resultado);
+    } catch (error) {
+      next(error);
+    }
+  });
+
   // RF2: Productos (consultar, crear, modificar, eliminar, controlar stock)
   app.get('/api/productos', async (req: Request, res: Response, next: NextFunction) => {
     try {
