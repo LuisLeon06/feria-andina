@@ -54,6 +54,20 @@ const NOMBRES_MESES: Record<number, string> = {
   12: 'Diciembre',
 };
 
+export const UMBRAL_STOCK_BAJO = 2;
+
+export type NivelStockVisual = 'sin_stock' | 'stock_bajo' | 'normal';
+
+/**
+ * Clasifica el stock disponible de un producto para mostrar alertas visuales
+ * en el panel de la cooperativa sin modificar los datos almacenados.
+ */
+export function obtenerNivelStock(stockDisponible: number): NivelStockVisual {
+  if (stockDisponible <= 0) return 'sin_stock';
+  if (stockDisponible <= UMBRAL_STOCK_BAJO) return 'stock_bajo';
+  return 'normal';
+}
+
 function obtenerSiguienteEstado(actual: EstadoPedido): EstadoPedido | null {
   if (actual === 'recibido') return 'preparado';
   if (actual === 'preparado') return 'entregado';
@@ -487,7 +501,19 @@ export function PanelCooperativa({
                           {formatearMoneda(prod.precio)}
                         </td>
                         <td data-etiqueta="Stock" className="py-3 px-4 font-mono-tabular whitespace-nowrap">
-                          {prod.stockDisponible} u.
+                          <div className="inline-flex items-center gap-2">
+                            <span>{prod.stockDisponible} u.</span>
+                            {obtenerNivelStock(prod.stockDisponible) === 'sin_stock' && (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-red-100 text-red-800">
+                                Sin stock
+                              </span>
+                            )}
+                            {obtenerNivelStock(prod.stockDisponible) === 'stock_bajo' && (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-900">
+                                Stock bajo
+                              </span>
+                            )}
+                          </div>
                         </td>
                         <td data-etiqueta="Acciones" className="py-3 px-4 text-right whitespace-nowrap">
                           <div className="inline-flex flex-wrap items-center justify-end gap-1">
