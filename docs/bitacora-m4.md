@@ -30,7 +30,7 @@ Se aplicaron **2 refactors en commits separados**, manteniendo todos los tests e
 | Duplicación de `try / catch (error) { next(error); }` en 11 handlers async | `server/middlewares/autenticacion.ts`, `server/app.ts` | [`3ae3a4b`](https://github.com/LuisLeon06/feria-andina/commit/3ae3a4b) (`refactor(api): extraer envolverAsync para eliminar try/catch repetidos en app.ts`) |
 | Validación manual inline de query params en `GET /productos` | `server/validaciones/esquemas.ts`, `server/app.ts` | [`3fa5a19`](https://github.com/LuisLeon06/feria-andina/commit/3fa5a19) (`refactor(api): extraer validarConsultaCatalogoPaginado a validaciones/esquemas`) |
 
-## Code review (PR: https://github.com/LuisLeon06/feria-andina/compare/3db3db7...feat/m1-copilot)
+## Code review (PR: https://github.com/LuisLeon06/feria-andina/pull/14)
 
 Revisión de la rama del Módulo 1 `feat/m1-copilot` (commit [`7dd10b9`](https://github.com/LuisLeon06/feria-andina/commit/7dd10b9): `web/src/carrito/calcularTotal.ts` y `web/src/carrito/calcularTotal.test.ts`):
 
