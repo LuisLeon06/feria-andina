@@ -8,6 +8,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   calidad-y-build:
     name: Instalación, Lint, Tests y Build
@@ -42,8 +45,8 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Instalar dependencias para entorno Linux CI
-        run: rm -f package-lock.json && npm install --no-audit --no-fund
+      - name: Instalar dependencias limpias (npm ci)
+        run: npm ci --no-audit --no-fund
 
       - name: Ejecutar verificación estricta de tipos (Lint)
         run: npm run lint
