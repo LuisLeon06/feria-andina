@@ -1,6 +1,7 @@
 import express, { Express, NextFunction, Request, Response } from 'express';
 import pg from 'pg';
 import {
+  envolverAsync,
   exigirAutenticacion,
   exigirRol,
   manejadorErrores,
@@ -41,15 +42,14 @@ export function crearApp(
   }
 
   // RF1: Autenticación y roles
-  app.post('/api/auth/login', async (req: Request, res: Response, next: NextFunction) => {
-    try {
+  app.post(
+    '/api/auth/login',
+    envolverAsync(async (req, res) => {
       const credenciales = validarCredencialesLogin(req.body);
       const sesion = await servicio.autenticarUsuario(credenciales);
       res.status(200).json(sesion);
-    } catch (error) {
-      next(error);
-    }
-  });
+    })
+  );
 
   app.get(
     '/api/auth/perfil',
@@ -60,14 +60,13 @@ export function crearApp(
   );
 
   // Cooperativas
-  app.get('/api/cooperativas', async (_req: Request, res: Response, next: NextFunction) => {
-    try {
+  app.get(
+    '/api/cooperativas',
+    envolverAsync(async (_req, res) => {
       const cooperativas = await servicio.listarCooperativas();
       res.status(200).json(cooperativas);
-    } catch (error) {
-      next(error);
-    }
-  });
+    })
+  );
 
   /**
    * GET /productos
@@ -75,8 +74,9 @@ export function crearApp(
    * Query: ?cooperativaId=<entero positivo obligatorio>&pagina=<entero positivo opcional, default 1>
    * Respuestas: 200 con { items, pagina, porPagina, total } | 400 con { error } | 500 error genérico.
    */
-  app.get('/productos', async (req: Request, res: Response, next: NextFunction) => {
-    try {
+  app.get(
+    '/productos',
+    envolverAsync(async (req, res) => {
       const coopRaw = typeof req.query.cooperativaId === 'string' ? req.query.cooperativaId.trim() : '';
       const cooperativaId = Number(coopRaw);
       if (!coopRaw || !Number.isInteger(cooperativaId) || cooperativaId <= 0) {
@@ -101,14 +101,13 @@ export function crearApp(
 
       const resultado = await servicio.listarProductosCatalogoPaginado(cooperativaId, pagina);
       res.status(200).json(resultado);
-    } catch (error) {
-      next(error);
-    }
-  });
+    })
+  );
 
   // RF2: Productos (consultar, crear, modificar, eliminar, controlar stock)
-  app.get('/api/productos', async (req: Request, res: Response, next: NextFunction) => {
-    try {
+  app.get(
+    '/api/productos',
+    envolverAsync(async (req, res) => {
       const cooperativaIdParam =
         typeof req.query.cooperativaId === 'string' && req.query.cooperativaId.trim() !== ''
           ? validarIdEnteroPositivo(req.query.cooperativaId, 'cooperativaId')
@@ -121,59 +120,45 @@ export function crearApp(
         categoria: categoriaParam,
       });
       res.status(200).json(productos);
-    } catch (error) {
-      next(error);
-    }
-  });
+    })
+  );
 
   app.post(
     '/api/productos',
     exigirAutenticacion,
     exigirRol('cooperativa'),
-    async (req: RequestConUsuario, res: Response, next: NextFunction) => {
-      try {
-        const entrada = validarEntradaProducto(req.body);
-        const creado = await servicio.crearProducto(req.usuario!, entrada);
-        res.status(201).json(creado);
-      } catch (error) {
-        next(error);
-      }
-    }
+    envolverAsync(async (req, res) => {
+      const entrada = validarEntradaProducto(req.body);
+      const creado = await servicio.crearProducto(req.usuario!, entrada);
+      res.status(201).json(creado);
+    })
   );
 
   app.put(
     '/api/productos/:id',
     exigirAutenticacion,
     exigirRol('cooperativa'),
-    async (req: RequestConUsuario, res: Response, next: NextFunction) => {
-      try {
-        const productoId = validarIdEnteroPositivo(req.params.id, 'id');
-        const entrada = validarEntradaProducto(req.body);
-        const actualizado = await servicio.actualizarProducto(
-          req.usuario!,
-          productoId,
-          entrada
-        );
-        res.status(200).json(actualizado);
-      } catch (error) {
-        next(error);
-      }
-    }
+    envolverAsync(async (req, res) => {
+      const productoId = validarIdEnteroPositivo(req.params.id, 'id');
+      const entrada = validarEntradaProducto(req.body);
+      const actualizado = await servicio.actualizarProducto(
+        req.usuario!,
+        productoId,
+        entrada
+      );
+      res.status(200).json(actualizado);
+    })
   );
 
   app.delete(
     '/api/productos/:id',
     exigirAutenticacion,
     exigirRol('cooperativa'),
-    async (req: RequestConUsuario, res: Response, next: NextFunction) => {
-      try {
-        const productoId = validarIdEnteroPositivo(req.params.id, 'id');
-        await servicio.eliminarProducto(req.usuario!, productoId);
-        res.status(200).json({ mensaje: 'Producto eliminado correctamente.' });
-      } catch (error) {
-        next(error);
-      }
-    }
+    envolverAsync(async (req, res) => {
+      const productoId = validarIdEnteroPositivo(req.params.id, 'id');
+      await servicio.eliminarProducto(req.usuario!, productoId);
+      res.status(200).json({ mensaje: 'Producto eliminado correctamente.' });
+    })
   );
 
   // RF3 y RF4: Pedidos y secuencia de estados recibido -> preparado -> entregado
@@ -181,48 +166,36 @@ export function crearApp(
     '/api/pedidos',
     exigirAutenticacion,
     exigirRol('comprador'),
-    async (req: RequestConUsuario, res: Response, next: NextFunction) => {
-      try {
-        const entrada = validarEntradaPedido(req.body);
-        const pedido = await servicio.crearPedido(req.usuario!, entrada);
-        res.status(201).json(pedido);
-      } catch (error) {
-        next(error);
-      }
-    }
+    envolverAsync(async (req, res) => {
+      const entrada = validarEntradaPedido(req.body);
+      const pedido = await servicio.crearPedido(req.usuario!, entrada);
+      res.status(201).json(pedido);
+    })
   );
 
   app.get(
     '/api/pedidos',
     exigirAutenticacion,
-    async (req: RequestConUsuario, res: Response, next: NextFunction) => {
-      try {
-        const pedidos = await servicio.listarPedidos(req.usuario!);
-        res.status(200).json(pedidos);
-      } catch (error) {
-        next(error);
-      }
-    }
+    envolverAsync(async (req, res) => {
+      const pedidos = await servicio.listarPedidos(req.usuario!);
+      res.status(200).json(pedidos);
+    })
   );
 
   app.patch(
     '/api/pedidos/:id/estado',
     exigirAutenticacion,
     exigirRol('cooperativa'),
-    async (req: RequestConUsuario, res: Response, next: NextFunction) => {
-      try {
-        const pedidoId = validarIdEnteroPositivo(req.params.id, 'id');
-        const nuevoEstado = validarEntradaCambioEstado(req.body);
-        const actualizado = await servicio.cambiarEstadoPedido(
-          req.usuario!,
-          pedidoId,
-          nuevoEstado
-        );
-        res.status(200).json(actualizado);
-      } catch (error) {
-        next(error);
-      }
-    }
+    envolverAsync(async (req, res) => {
+      const pedidoId = validarIdEnteroPositivo(req.params.id, 'id');
+      const nuevoEstado = validarEntradaCambioEstado(req.body);
+      const actualizado = await servicio.cambiarEstadoPedido(
+        req.usuario!,
+        pedidoId,
+        nuevoEstado
+      );
+      res.status(200).json(actualizado);
+    })
   );
 
   // RF5: Panel de ventas por producto y por mes (aislado por cooperativa)
@@ -230,14 +203,10 @@ export function crearApp(
     '/api/ventas/resumen',
     exigirAutenticacion,
     exigirRol('cooperativa'),
-    async (req: RequestConUsuario, res: Response, next: NextFunction) => {
-      try {
-        const resumen = await servicio.obtenerResumenVentas(req.usuario!);
-        res.status(200).json(resumen);
-      } catch (error) {
-        next(error);
-      }
-    }
+    envolverAsync(async (req, res) => {
+      const resumen = await servicio.obtenerResumenVentas(req.usuario!);
+      res.status(200).json(resumen);
+    })
   );
 
   app.use(manejadorErrores);

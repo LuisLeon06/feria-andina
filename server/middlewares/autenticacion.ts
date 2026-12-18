@@ -6,6 +6,22 @@ export interface RequestConUsuario extends Request {
   usuario?: UsuarioAutenticado;
 }
 
+export type ControladorAsync = (
+  req: RequestConUsuario,
+  res: Response,
+  next: NextFunction
+) => Promise<void>;
+
+/**
+ * Envuelve controladores Express asíncronos para delegar cualquier rechazo
+ * al middleware centralizado de errores sin repetir try/catch en cada ruta.
+ */
+export function envolverAsync(controlador: ControladorAsync) {
+  return (req: RequestConUsuario, res: Response, next: NextFunction): void => {
+    void controlador(req, res, next).catch(next);
+  };
+}
+
 export function exigirAutenticacion(
   req: RequestConUsuario,
   _res: Response,
