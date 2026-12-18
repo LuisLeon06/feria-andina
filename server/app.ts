@@ -7,6 +7,7 @@ import {
   manejadorErrores,
   RequestConUsuario,
 } from './middlewares/autenticacion.ts';
+import { crearLimitadorLogin } from './middlewares/rateLimitLogin.ts';
 import { TiendaServicio } from './servicios/tiendaServicio.ts';
 import {
   validarConsultaCatalogoPaginado,
@@ -23,6 +24,7 @@ export function crearApp(
 ): Express {
   const app = express();
   const servicio = new TiendaServicio(pool);
+  const limitadorLogin = crearLimitadorLogin();
 
   app.disable('x-powered-by');
   app.use((_req: Request, res: Response, next: NextFunction) => {
@@ -42,13 +44,20 @@ export function crearApp(
     });
   }
 
-  // RF1: Autenticación y roles
+  // RF1: Autenticación y roles (protegido contra fuerza bruta OWASP A07:2025)
   app.post(
     '/api/auth/login',
+    limitadorLogin.middleware,
     envolverAsync(async (req, res) => {
       const credenciales = validarCredencialesLogin(req.body);
-      const sesion = await servicio.autenticarUsuario(credenciales);
-      res.status(200).json(sesion);
+      try {
+        const sesion = await servicio.autenticarUsuario(credenciales);
+        limitadorLogin.limpiarIntentos(req);
+        res.status(200).json(sesion);
+      } catch (error) {
+        limitadorLogin.registrarFallo(req);
+        throw error;
+      }
     })
   );
 
