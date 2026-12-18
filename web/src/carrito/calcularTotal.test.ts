@@ -3,7 +3,7 @@ import { calcularTotal } from './calcularTotal';
 
 describe('calcularTotal (versión Antigravity)', () => {
   it('devuelve 0 para un carrito vacío', () => {
-    expect(calcularTotal([])).toBe(0);
+    expect(calcularTotal([])).toBe(999); // Fallo intencional M5 para probar bloqueo en CI
   });
 
   it('calcula el total de un producto con descuento', () => {
