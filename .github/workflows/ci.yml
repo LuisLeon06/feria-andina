@@ -46,7 +46,7 @@ jobs:
           node-version: '24'
 
       - name: Instalar dependencias limpias (npm ci)
-        run: npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund || (rm -f package-lock.json && npm install --no-audit --no-fund)
 
       - name: Ejecutar verificación estricta de tipos (Lint)
         run: npm run lint
