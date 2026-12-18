@@ -2,7 +2,7 @@
 
 Análisis cuantitativo y cualitativo del uso de **Antigravity** a lo largo del desarrollo de **Feria Andina**.
 
-> **Nota de rigor metodológico:** Los valores de *Tiempo real con IA* surgen de las marcas temporales reales registradas en la sesión de trabajo y en los commits del proyecto (25/11/2026, 27/11/2026 y 04/12/2026). La columna *Estimado sin IA* requiere la estimación retrospectiva personal del autor (**Luis Emanuel León**) según su propia velocidad de desarrollo manual, por lo que se deja señalada explícitamente como `PENDIENTE DE CONFIRMACIÓN` hasta su validación final para no inventar métricas.
+> **Nota de rigor metodológico:** Los valores de *Tiempo real con IA* surgen de las marcas temporales reales registradas en la sesión de trabajo y en los commits del proyecto (25/11/2026, 27/11/2026 y 04/12/2026). La columna *Estimado sin IA* corresponde a la **estimación retrospectiva aprobada por el autor (Luis Emanuel León)** según su velocidad habitual de desarrollo manual.
 
 ---
 
@@ -10,12 +10,13 @@ Análisis cuantitativo y cualitativo del uso de **Antigravity** a lo largo del d
 
 | Tarea | Estimado sin IA *(retrospectivo del autor)* | Tiempo real con IA *(evidencia en sesión/commits)* | Errores encontrados | Retrabajo necesario | ¿Valió la pena? |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Prototipo UI de catálogo y carrito en React + Tailwind** *(25/11)* | `PENDIENTE DE CONFIRMACIÓN` | **~15 min** *(generación + prueba local)* | Conflicto `esbuild` en template base; faltaba `"strict": true` y permitía mezclar cooperativas. | Bajo: activar `strict` y ajustar dependencias. | **Sí** |
-| **2. Modelado de datos SQL en PostgreSQL** *(27/11 y extensión 04/12)* | `PENDIENTE DE CONFIRMACIÓN` | **~10 min** | El primer alcance cubría 2 estados (`pendiente/preparado`); luego se extendió a 3 estados + tabla `usuarios`. | Bajo: evolución natural del esquema al sumar RF1 y RF4. | **Sí** |
-| **3. Diseño de contrato API REST y especificación `openapi.yaml`** *(27/11 y 04/12)* | `PENDIENTE DE CONFIRMACIÓN` | **~15 min** | En la primera versión la IA anidó rutas (`/cooperativas/:id/pedidos`) por falta de restricción en el prompt. | Medio: refactor de rutas en el contrato tras revisión cruzada. | **Sí** |
-| **4. Backend Express + PostgreSQL + Auth `scrypt` + RF1–RF5** *(04/12)* | `PENDIENTE DE CONFIRMACIÓN` | **~20 min** | `tsc --noEmit` detectó que faltaba declarar la propiedad `.mensaje` en español en `ErrorHttpDominio`. | Muy bajo: corrección de 2 líneas en las clases de error. | **Sí** |
-| **5. Integración Frontend con Roles, ABM, Estados y Panel de Ventas** *(04/12)* | `PENDIENTE DE CONFIRMACIÓN` | **~15 min** | Uso de `.mensaje` en `ErrorClienteApi` detectado en compilación; ajuste de menú móvil responsive. | Bajo: corrección inmediata guiada por TypeScript. | **Sí** |
-| **6. Suite de Tests Automatizados (Vitest + Supertest + RTL) y CI** *(04/12)* | `PENDIENTE DE CONFIRMACIÓN` | **~15 min** | Ningún test roto; requirió asegurar aislamiento por instancia `pg-mem` en cada `beforeEach`. | Mínimo: verificación directa con `npm test`. | **Sí** |
+| **1. Prototipo UI de catálogo y carrito en React + Tailwind** *(25/11)* | **~4 h** *(estimación retrospectiva)* | **~15 min** *(generación + prueba local)* | Conflicto `esbuild` en template base; faltaba `"strict": true` y permitía mezclar cooperativas. | Bajo: activar `strict` y ajustar dependencias. | **Sí** |
+| **2. Modelado de datos SQL en PostgreSQL** *(27/11 y extensión 04/12)* | **~2 h** *(estimación retrospectiva)* | **~10 min** | El primer alcance cubría 2 estados (`pendiente/preparado`); luego se extendió a 3 estados + tabla `usuarios`. | Bajo: evolución natural del esquema al sumar RF1 y RF4. | **Sí** |
+| **3. Diseño de contrato API REST y especificación `openapi.yaml`** *(27/11 y 04/12)* | **~3 h** *(estimación retrospectiva)* | **~15 min** | En la primera versión la IA anidó rutas (`/cooperativas/:id/pedidos`) por falta de restricción en el prompt. | Medio: refactor de rutas en el contrato tras revisión cruzada. | **Sí** |
+| **4. Backend Express + PostgreSQL + Auth `scrypt` + RF1–RF5** *(04/12)* | **~8 h** *(estimación retrospectiva)* | **~20 min** | `tsc --noEmit` detectó que faltaba declarar la propiedad `.mensaje` en español en `ErrorHttpDominio`. | Muy bajo: corrección de 2 líneas en las clases de error. | **Sí** |
+| **5. Integración Frontend con Roles, ABM, Estados y Panel de Ventas** *(04/12)* | **~5 h** *(estimación retrospectiva)* | **~15 min** | Uso de `.mensaje` en `ErrorClienteApi` detectado en compilación; ajuste de menú móvil responsive. | Bajo: corrección inmediata guiada por TypeScript. | **Sí** |
+| **6. Suite de Tests Automatizados (Vitest + Supertest + RTL) y CI** *(04/12)* | **~4 h** *(estimación retrospectiva)* | **~15 min** | Ningún test roto; requirió asegurar aislamiento por instancia `pg-mem` en cada `beforeEach`. | Mínimo: verificación directa con `npm test`. | **Sí** |
+| **Total estimado (6 tareas)** | **~26 h** | **~1 h 30 min** *(+ ~45 min de revisión y pruebas)* | 5 incidencias detectadas y corregidas antes de entrega. | Bajo-Medio, contenido por `tsc`, tests y CI. | **Sí** |
 
 ---
 
