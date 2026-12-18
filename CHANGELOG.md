@@ -1,6 +1,22 @@
 # Changelog · Feria Andina
 
-Todos los cambios relevantes de este proyecto se documentan en este archivo siguiendo [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
+Todos los cambios relevantes de este proyecto se documentan siguiendo [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Versionado Semántico (SemVer)](https://semver.org/lang/es/), con commits bajo [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
+
+---
+
+## [1.1.0] - 2026-12-18 · Catálogo Redux, Calidad Pre-Deploy y Automatización CI
+
+### Agregado (`Added`)
+- **Catálogo paginado (`GET /productos`) y Redux Toolkit (`web/src/`):** endpoint paginado de a 20 filtrado obligatoriamente por `cooperativaId` con SQL parametrizado, slice `catalogo` con `createAsyncThunk`, hooks tipados (`useAppDispatch`, `useAppSelector`) y componentes `Catalogo` y `TarjetaProducto` con CSS Modules.
+- **Protección contra fuerza bruta en login (`OWASP A07:2025`):** middleware `crearLimitadorLogin` en `server/middlewares/rateLimitLogin.ts` que devuelve `429 DEMASIADOS_INTENTOS` y header `Retry-After` tras 5 intentos fallidos consecutivos.
+- **Pruebas de casos borde, cobertura y seguridad:** `tests/unit/casosBordeM4.test.ts`, `tests/integration/pedidosM4.test.ts`, `tests/integration/seguridadM4.test.ts` y soporte de cobertura con `@vitest/coverage-v8` (**44/44 tests en 10 archivos**).
+- **Automatizaciones reutilizables:** scripts `npm run check` (`lint + test + build`) y `npm run test:coverage` en `package.json`, y comando personalizado de IA `/describir-pr` en `.agents/commands/describir-pr.md`.
+- **Bitácoras de módulos 3, 4 y 5:** `docs/bitacora-m3.md`, `docs/bitacora-m4.md` y `docs/bitacora-m5.md`.
+
+### Cambiado (`Changed`)
+- **Refactors de mantenibilidad en API:** extracción del wrapper `envolverAsync` en `server/middlewares/autenticacion.ts` (eliminando `try/catch` repetidos en 11 rutas) y de `validarConsultaCatalogoPaginado` en `server/validaciones/esquemas.ts`.
+- **Pipeline de CI endurecido (`.github/workflows/ci.yml`):** permisos mínimos (`permissions: contents: read`), instalación reproducible con `npm ci` y verificación explícita de versiones de acciones (`actions/checkout@v4`, `actions/setup-node@v4`).
+- **Documentación sincronizada:** `README.md` verificado en clon limpio y `docs/openapi.yaml` actualizado a `1.1.0` incorporando `429` + `Retry-After` en `POST /api/auth/login`.
 
 ---
 

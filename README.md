@@ -12,6 +12,7 @@ Aplicación web full-stack desarrollada para que las cooperativas de productores
 | **Módulo 2 · Skills v1 y Cadena API Pedidos** | [`.agents/skills/nuevo-endpoint/`](./.agents/skills/nuevo-endpoint/SKILL.md) · [`.agents/skills/debug-error/`](./.agents/skills/debug-error/SKILL.md) · [`.agents/skills/refactor-seguro/`](./.agents/skills/refactor-seguro/SKILL.md) · [`docs/api-pedidos.md`](./docs/api-pedidos.md) · [`docs/bitacora-m2.md`](./docs/bitacora-m2.md) |
 | **Módulo 3 · Catálogo (`GET /productos` + Redux)** | [`server/app.ts`](./server/app.ts) (`GET /productos`) · [`web/src/store/catalogoSlice.ts`](./web/src/store/catalogoSlice.ts) · [`web/src/catalogo/Catalogo.tsx`](./web/src/catalogo/Catalogo.tsx) · [`web/src/catalogo/TarjetaProducto.tsx`](./web/src/catalogo/TarjetaProducto.tsx) · [`docs/bitacora-m3.md`](./docs/bitacora-m3.md) |
 | **Módulo 4 · Calidad antes del deploy** | [`tests/unit/casosBordeM4.test.ts`](./tests/unit/casosBordeM4.test.ts) · [`tests/integration/pedidosM4.test.ts`](./tests/integration/pedidosM4.test.ts) · [`tests/integration/seguridadM4.test.ts`](./tests/integration/seguridadM4.test.ts) · [`server/middlewares/rateLimitLogin.ts`](./server/middlewares/rateLimitLogin.ts) · [`docs/bitacora-m4.md`](./docs/bitacora-m4.md) |
+| **Módulo 5 · CI, Changelog y Automatizaciones** | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) · [`CHANGELOG.md`](./CHANGELOG.md) · [`.agents/commands/describir-pr.md`](./.agents/commands/describir-pr.md) · [`docs/openapi.yaml`](./docs/openapi.yaml) · [`docs/bitacora-m5.md`](./docs/bitacora-m5.md) |
 | **Clase 2 · Modelo SQL y Contrato API** | [`docs/historico-clase-2/paso-1-modelo-datos.md`](./docs/historico-clase-2/paso-1-modelo-datos.md) · [`docs/historico-clase-2/paso-2-contrato-api.md`](./docs/historico-clase-2/paso-2-contrato-api.md) · [`docs/historico-clase-2/cadena.md`](./docs/historico-clase-2/cadena.md) |
 | **Módulo 7 · Backlog Scrum / Kanban** | [Tablero en GitHub Projects](https://github.com/users/LuisLeon06/projects/1) · [Issues `#1`–`#13`](https://github.com/LuisLeon06/feria-andina/issues) |
 | **Módulo 8 · Pitch y Plan de Aprendizaje** | [`docs/pitch-modulo-8.md`](./docs/pitch-modulo-8.md) · [`docs/plan-alex.md`](./docs/plan-alex.md) |
@@ -41,7 +42,7 @@ El desarrollo se realizó con **Antigravity** gobernado por reglas explícitas e
 
 ### Impacto y resultados verificados
 - **5/5 requerimientos funcionales implementados:** login con roles `cooperativa` y `comprador`, CRUD de productos y stock, pedidos por cooperativa única, secuencia estricta `recibido → preparado → entregado` y panel de ventas SQL por producto y por mes.
-- **19/19 pruebas automatizadas aprobadas** (unitarias, integración Supertest, componentes con Testing Library y recorrido completo de 8 pasos).
+- **44/44 pruebas automatizadas aprobadas** en 10 archivos (unitarias, casos borde, integración Supertest, seguridad OWASP A07/A01, componentes con Testing Library y recorrido completo de 8 pasos).
 - **0 errores de compilación** bajo TypeScript estricto (`strict: true`, cero `any`) y **CI en verde en GitHub Actions** sobre `postgres:16-alpine`.
 
 ### Enlaces del proyecto
@@ -87,14 +88,26 @@ Las cooperativas artesanales y agroecológicas suelen vender en ferias presencia
 ## 4. Instalación
 
 ```bash
-npm install
+git clone https://github.com/LuisLeon06/feria-andina.git
+cd feria-andina
+npm ci
 ```
+
+*(Si agregás dependencias en desarrollo, usá `npm install`; para instalación limpia y reproducible en cualquier entorno usá `npm ci`.)*
 
 ---
 
 ## 5. Variables de Entorno
 
-Copiá el archivo `.env.example` a `.env` en la raíz del proyecto (el archivo `.env` está excluido por `.gitignore` y nunca debe subirse al repositorio):
+Copiá el archivo `.env.example` a `.env` en la raíz del proyecto (el archivo `.env` está excluido por `.gitignore` y nunca debe subirse al repositorio). En local, si omitís crear `.env`, el backend igual levanta automáticamente usando `pg-mem` con datos semilla:
+
+```bash
+# Linux / macOS / Git Bash
+cp .env.example .env
+
+# Windows PowerShell
+Copy-Item .env.example .env
+```
 
 ```env
 PORT=3001
@@ -127,7 +140,7 @@ Al iniciar el servidor (`server/index.ts`), `inicializarBaseDatos` ejecuta autom
 ```bash
 npm run dev
 ```
-- **Frontend (Vite):** http://localhost:3000 (con proxy `/api` hacia `http://localhost:3001`)
+- **Frontend (Vite):** http://localhost:3000 (con proxy `/api` y `/productos` hacia `http://localhost:3001`)
 - **Backend (Express):** http://localhost:3001/api/salud
 
 ### Ejecución en terminales separadas
@@ -155,6 +168,12 @@ npm run lint
 
 # Ejecución completa de pruebas unitarias, de integración API y de UI
 npm test
+
+# Reporte de cobertura con V8
+npm run test:coverage
+
+# Verificación integral previa a un PR (lint + tests + build)
+npm run check
 ```
 
 ---

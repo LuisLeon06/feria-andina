@@ -78,6 +78,9 @@ export interface EntradaProducto {
   stockDisponible: number;
 }
 
+const PRECIO_MAXIMO_NUMERIC_12_2 = 9_999_999_999.99;
+const STOCK_MAXIMO_INT4 = 2_147_483_647;
+
 export function validarEntradaProducto(body: unknown): EntradaProducto {
   if (!esObjetoPlano(body)) {
     throw new ErrorHttpDominio(400, 'DATOS_INVALIDOS', 'Formato de producto inválido.');
@@ -99,11 +102,15 @@ export function validarEntradaProducto(body: unknown): EntradaProducto {
   if (!CATEGORIAS_VALIDAS.includes(categoriaRaw as CategoriaProducto)) {
     errores.push('La categoría debe ser Textiles, Cerámica o Alimentos.');
   }
-  if (!Number.isFinite(precio) || precio < 0) {
-    errores.push('El precio debe ser un número mayor o igual a 0.');
+  if (!Number.isFinite(precio) || precio < 0 || precio > PRECIO_MAXIMO_NUMERIC_12_2) {
+    errores.push('El precio debe ser un número entre 0 y 9.999.999.999,99.');
   }
-  if (!Number.isInteger(stockDisponible) || stockDisponible < 0) {
-    errores.push('El stock disponible debe ser un entero mayor o igual a 0.');
+  if (
+    !Number.isInteger(stockDisponible) ||
+    stockDisponible < 0 ||
+    stockDisponible > STOCK_MAXIMO_INT4
+  ) {
+    errores.push('El stock disponible debe ser un entero entre 0 y 2.147.483.647.');
   }
 
   if (errores.length > 0) {

@@ -43,4 +43,35 @@ describe('Módulo 4 · Seguridad OWASP Top 10:2025 (A07 Authentication Failures 
     expect(tokenInvalido.status).toBe(401);
     expect(tokenInvalido.body.error).toBe('TOKEN_INVALIDO');
   });
+
+  it('devuelve 400 JSON_INVALIDO (y no 500) ante un cuerpo JSON mal formado', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .set('Content-Type', 'application/json')
+      .send('{"email": "rosa@manosquebrada.org",');
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('JSON_INVALIDO');
+  });
+
+  it('devuelve 400 PRODUCTO_INVALIDO (y no 500) ante un precio que desborda NUMERIC(12,2)', async () => {
+    const loginRes = await request(app).post('/api/auth/login').send({
+      email: 'rosa@manosquebrada.org',
+      password: 'quechua2026',
+    });
+    const token = loginRes.body.token as string;
+
+    const res = await request(app)
+      .post('/api/productos')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        nombre: 'Tapiz ceremonial',
+        categoria: 'Textiles',
+        precio: 99_999_999_999_999,
+        stockDisponible: 5,
+      });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('PRODUCTO_INVALIDO');
+  });
 });

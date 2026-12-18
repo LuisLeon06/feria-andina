@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Feria Andina API REST
-  version: 1.0.0
+  version: 1.1.0
   description: >
     API REST real de Feria Andina para cooperativas de productores y artesanos de la
     Quebrada y la Puna. Incluye autenticación por roles (cooperativa y comprador),
@@ -375,6 +375,18 @@ paths:
                 $ref: '#/components/schemas/ErrorRespuesta'
         '401':
           description: Correo o contraseña incorrectos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorRespuesta'
+        '429':
+          description: Demasiados intentos fallidos consecutivos de inicio de sesión (OWASP A07:2025)
+          headers:
+            Retry-After:
+              description: Segundos restantes hasta que se libere la ventana de bloqueo
+              schema:
+                type: integer
+                example: 900
           content:
             application/json:
               schema:
