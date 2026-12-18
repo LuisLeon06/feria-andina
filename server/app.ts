@@ -9,6 +9,7 @@ import {
 } from './middlewares/autenticacion.ts';
 import { TiendaServicio } from './servicios/tiendaServicio.ts';
 import {
+  validarConsultaCatalogoPaginado,
   validarCredencialesLogin,
   validarEntradaCambioEstado,
   validarEntradaPedido,
@@ -77,29 +78,16 @@ export function crearApp(
   app.get(
     '/productos',
     envolverAsync(async (req, res) => {
-      const coopRaw = typeof req.query.cooperativaId === 'string' ? req.query.cooperativaId.trim() : '';
-      const cooperativaId = Number(coopRaw);
-      if (!coopRaw || !Number.isInteger(cooperativaId) || cooperativaId <= 0) {
-        res.status(400).json({
-          error: 'El parámetro cooperativaId es obligatorio y debe ser un entero positivo.',
-        });
+      const consulta = validarConsultaCatalogoPaginado(req.query as Record<string, unknown>);
+      if (!consulta.valido) {
+        res.status(400).json({ error: consulta.error });
         return;
       }
 
-      let pagina = 1;
-      if (req.query.pagina !== undefined) {
-        const paginaRaw = typeof req.query.pagina === 'string' ? req.query.pagina.trim() : '';
-        const paginaNum = Number(paginaRaw);
-        if (!paginaRaw || !Number.isInteger(paginaNum) || paginaNum <= 0) {
-          res.status(400).json({
-            error: 'El parámetro pagina debe ser un entero positivo.',
-          });
-          return;
-        }
-        pagina = paginaNum;
-      }
-
-      const resultado = await servicio.listarProductosCatalogoPaginado(cooperativaId, pagina);
+      const resultado = await servicio.listarProductosCatalogoPaginado(
+        consulta.cooperativaId,
+        consulta.pagina
+      );
       res.status(200).json(resultado);
     })
   );

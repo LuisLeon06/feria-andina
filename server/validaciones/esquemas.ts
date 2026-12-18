@@ -195,6 +195,41 @@ export function validarEntradaPedido(body: unknown): EntradaCrearPedido {
   };
 }
 
+export type ResultadoConsultaCatalogo =
+  | { valido: true; cooperativaId: number; pagina: number }
+  | { valido: false; error: string };
+
+/**
+ * Valida los parámetros de consulta de GET /productos (cooperativaId obligatorio y pagina opcional).
+ */
+export function validarConsultaCatalogoPaginado(
+  query: Record<string, unknown>
+): ResultadoConsultaCatalogo {
+  const coopRaw = typeof query.cooperativaId === 'string' ? query.cooperativaId.trim() : '';
+  const cooperativaId = Number(coopRaw);
+  if (!coopRaw || !Number.isInteger(cooperativaId) || cooperativaId <= 0) {
+    return {
+      valido: false,
+      error: 'El parámetro cooperativaId es obligatorio y debe ser un entero positivo.',
+    };
+  }
+
+  let pagina = 1;
+  if (query.pagina !== undefined) {
+    const paginaRaw = typeof query.pagina === 'string' ? query.pagina.trim() : '';
+    const paginaNum = Number(paginaRaw);
+    if (!paginaRaw || !Number.isInteger(paginaNum) || paginaNum <= 0) {
+      return {
+        valido: false,
+        error: 'El parámetro pagina debe ser un entero positivo.',
+      };
+    }
+    pagina = paginaNum;
+  }
+
+  return { valido: true, cooperativaId, pagina };
+}
+
 export function validarEntradaCambioEstado(body: unknown): EstadoPedido {
   if (!esObjetoPlano(body) || typeof body.estado !== 'string') {
     throw new ErrorHttpDominio(
